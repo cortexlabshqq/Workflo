@@ -1,0 +1,5 @@
+
+> workflo-dashboard@0.1.0 lint
+> eslint . --max-warnings=0
+
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

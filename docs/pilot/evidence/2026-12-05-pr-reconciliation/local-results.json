@@ -1,0 +1,188 @@
+{
+  "source_commit": "a7f256a2026e54a1e27ca197f747eaf09007a76c",
+  "base_commit": "d6e4dc9bfb32622279c8e6f51a4afcd4b11bcde5",
+  "environment": "Windows development host, Node 26.13.0, pnpm 9.12.0; embedded PostgreSQL integration tests; no KVM",
+  "checks": {
+    "frozen-pnpm": {
+      "command": [
+        "rtk",
+        "proxy",
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--store-dir",
+        "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\pnpm-store"
+      ],
+      "exit_code": 0,
+      "seconds": 3.04
+    },
+    "workspace-typecheck": {
+      "command": [
+        "rtk",
+        "proxy",
+        "pnpm",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "seconds": 4.62
+    },
+    "workspace-lint": {
+      "command": [
+        "rtk",
+        "proxy",
+        "pnpm",
+        "lint"
+      ],
+      "exit_code": 0,
+      "seconds": 12.2
+    },
+    "workspace-tests": {
+      "command": [
+        "rtk",
+        "proxy",
+        "pnpm",
+        "test"
+      ],
+      "exit_code": 0,
+      "seconds": 79.81
+    },
+    "npm-ci-dashboard": {
+      "command": [
+        "rtk",
+        "proxy",
+        "npm",
+        "ci",
+        "--prefix",
+        "apps/dashboard",
+        "--no-audit",
+        "--no-fund",
+        "--registry=https://registry.npmjs.org"
+      ],
+      "exit_code": 0,
+      "seconds": 62.32
+    },
+    "dashboard-ts7-version": {
+      "command": [
+        "rtk",
+        "proxy",
+        "node",
+        "apps/dashboard/scripts/check-typescript-toolchain.mjs",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 0.53
+    },
+    "dashboard-ts6-api-version": {
+      "command": [
+        "rtk",
+        "proxy",
+        "pnpm",
+        "--dir",
+        "apps/dashboard",
+        "exec",
+        "tsc6",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 1.25
+    },
+    "dashboard-ts7-check": {
+      "command": [
+        "rtk",
+        "proxy",
+        "npm",
+        "run",
+        "typecheck",
+        "--prefix",
+        "apps/dashboard"
+      ],
+      "exit_code": 0,
+      "seconds": 1.51
+    },
+    "dashboard-lint": {
+      "command": [
+        "rtk",
+        "proxy",
+        "npm",
+        "run",
+        "lint",
+        "--prefix",
+        "apps/dashboard"
+      ],
+      "exit_code": 0,
+      "seconds": 8.55
+    },
+    "dashboard-build": {
+      "command": [
+        "rtk",
+        "proxy",
+        "npm",
+        "run",
+        "build",
+        "--prefix",
+        "apps/dashboard"
+      ],
+      "exit_code": 0,
+      "seconds": 7.16
+    },
+    "all-advisories": {
+      "command": [
+        "rtk",
+        "proxy",
+        "pnpm",
+        "audit",
+        "--json"
+      ],
+      "exit_code": 0,
+      "seconds": 1.59
+    },
+    "dashboard-advisories": {
+      "command": [
+        "rtk",
+        "proxy",
+        "npm",
+        "audit",
+        "--prefix",
+        "apps/dashboard",
+        "--json"
+      ],
+      "exit_code": 0,
+      "seconds": 2.4
+    }
+  },
+  "vitest_counts": {
+    "@workflo/ingestor": {
+      "passed": 11,
+      "skipped": 0
+    },
+    "@workflo/sandbox": {
+      "passed": 34,
+      "skipped": 1
+    },
+    "@workflo/contracts": {
+      "passed": 68,
+      "skipped": 0
+    },
+    "@workflo/db": {
+      "passed": 27,
+      "skipped": 0
+    },
+    "@workflo/events": {
+      "passed": 26,
+      "skipped": 0
+    },
+    "@workflo/executor": {
+      "passed": 26,
+      "skipped": 0
+    }
+  },
+  "failed": 0,
+  "passed": 192,
+  "skipped": 1,
+  "notes": [
+    "One pre-existing Linux platform test is skipped on Windows; it is NOT_PROVEN by this host.",
+    "Turbo reused valid cached unchanged-package tasks; hosted clean-checkout CI remains mandatory.",
+    "The npm package smoke-test task also passed; its checks are separate from Vitest counts.",
+    "Known-advisory scans are time-specific evidence, not a guarantee of defect-free code."
+  ]
+}

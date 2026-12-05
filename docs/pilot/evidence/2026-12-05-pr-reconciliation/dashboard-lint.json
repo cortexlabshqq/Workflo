@@ -1,0 +1,13 @@
+{
+  "command": [
+    "rtk",
+    "proxy",
+    "npm",
+    "run",
+    "lint",
+    "--prefix",
+    "apps/dashboard"
+  ],
+  "exit_code": 0,
+  "seconds": 8.55
+}

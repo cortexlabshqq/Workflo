@@ -1,0 +1,4 @@
+{
+  "captured_output_sha256": "56ab8beeb58200035e983ff98b166d9c8b55426ffe6bbcebccd177f1f395d92f",
+  "output": "\n> workflo-dashboard@0.1.0 build\n> next build\n\n\u25b2 Next.js 16.4.6 (Turbopack)\n\u2713 Running next.config.js took 36ms\n\n  Creating an optimized production build ...\n\u2713 Compiled successfully in 607ms\n  Running TypeScript ...\n  Finished TypeScript in 2.2s ...\n  Collecting page data using 5 workers ...\n  Generating static pages using 5 workers (0/4) ...\n  Generating static pages using 5 workers (1/4) \n  Generating static pages using 5 workers (2/4) \n  Generating static pages using 5 workers (3/4) \n\u2713 Generating static pages using 5 workers (4/4) in 848ms\n  Finalizing page optimization ...\n\nRoute (app)\n\u250c \u25cb /\n\u251c \u25cb /_not-found\n\u2514 \u25cb /voice\n\n\n\u25cb  (Static)  prerendered as static content\n\n[rtk] /!\\ No hook installed \u2014 run `rtk init -g` for automatic token savings\n"
+}

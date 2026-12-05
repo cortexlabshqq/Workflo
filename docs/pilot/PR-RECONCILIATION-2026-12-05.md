@@ -86,3 +86,56 @@ missing real prerequisites never become a pass.
 
 Real Firecracker/KVM, live observation, production signer, measured limits and
 separate-machine pilot qualification remain incomplete regardless of these merges.
+
+<!-- REVIEW-RESULTS -->
+
+## Review and integration evidence
+
+| PR | Reviewed head | Disposition |
+| --- | --- | --- |
+| [#2](https://github.com/cortexlabshqq/Workflo/pull/2) | `e32a37f3897d153d589ba714e726eb72da77695d` | Merged `b73abba9ea35162cf654049a9a85ddb513487ab4` |
+| [#3](https://github.com/cortexlabshqq/Workflo/pull/3) | `27f935fb9288a8e60a6615b0b5456e352c4222a8` | Included by preserved merge ancestry in final reconciliation |
+| [#4](https://github.com/cortexlabshqq/Workflo/pull/4) | `f53fbb6e76dcee1b1052f988db887afcd2fa84f0` | Included by preserved merge ancestry in final reconciliation |
+| [#5](https://github.com/cortexlabshqq/Workflo/pull/5) | `59170bd1e133f1816958a6c2cf055f13df7bf453` | Merged `700d46486b21efbe2761a6d28c4a7fc597f5fe36` |
+| [#6](https://github.com/cortexlabshqq/Workflo/pull/6) | `db2049e31f52f953bf042305c9913320bc15db7d` | Merged `6f55aadd9ca79a745d0b310021580ad04e1ca582` |
+| [#7](https://github.com/cortexlabshqq/Workflo/pull/7) | `16f0552744c2c548859d154353eeaffa8b1fa060` | Merged `4f3a7964fa54be5e0bd7614c25be1772cf6ca286` |
+| [#8](https://github.com/cortexlabshqq/Workflo/pull/8) | `0fe99daf51a95faafd22391aaaf1d882dea41347` | Merged `7ef815c14b7b3fca2ce03cf15530ec3502c633fa` |
+| [#9](https://github.com/cortexlabshqq/Workflo/pull/9) | `c55f82b04c40424ff9e4b025602003fc51f36adc` | Merged `dc5c70a237384488e7eaf2d931ea913f969adeee` |
+| [#10](https://github.com/cortexlabshqq/Workflo/pull/10) | `f137aca5a0c9b45d3b243c3e2df7b12e563bb81d` | Merged `9aaba35a839dc6ec31877b78faab2c65ca6bf333` |
+| [#11](https://github.com/cortexlabshqq/Workflo/pull/11) | `3c7e04193b8dfd2c7a67f2feb0c907770b071764` | Included by preserved merge ancestry in final reconciliation |
+| [#12](https://github.com/cortexlabshqq/Workflo/pull/12) | `b4b224b8373e2f1e61744027f98984697ea3864e` | Included by preserved merge ancestry in final reconciliation |
+| [#13](https://github.com/cortexlabshqq/Workflo/pull/13) | `8dd037f757242e5245023aefd033e3aeba0986ce` | Merged `d6e4dc9bfb32622279c8e6f51a4afcd4b11bcde5` |
+| [#14](https://github.com/cortexlabshqq/Workflo/pull/14) | `c49141fec409b1d29b68a134bde80d31a32b8d72` | Merged `4b54a78fc394d335ab1c195be4fe009a2951fca5` |
+| [#15](https://github.com/cortexlabshqq/Workflo/pull/15) | `c5099f27031485cf8beb05f8d08788198de2d6f4` | Merged `b3c8a0f290bffa92f3cbb2966ea4bd117732102d` |
+
+All listed original PR heads had completed successful mandatory hosted checks;
+only existing publish/main-only conditional jobs were skipped. Exact check URLs,
+conclusions, heads and merge results are in [the review records](evidence/2026-12-05-pr-reconciliation/pr-review-records.json).
+The remaining overlapping heads are retained in the final integration ancestry;
+the combined PR must pass its own fresh hosted checks before merge.
+
+Final implementation source: `a7f256a2026e54a1e27ca197f747eaf09007a76c`. Independent source review
+found no residual findings after two P2 repairs; it did not execute tests.
+Local Windows verification: 192 Vitest tests passed, zero failed, one existing
+Linux-only test skipped; seven workspace test tasks succeeded. Seven lint and
+seven typecheck tasks passed. Clean npm install, explicit compiler/API identities,
+dashboard typecheck/lint/build and both complete dependency audits passed.
+Unchanged-package Turbo cache reuse is disclosed in the logs. The hosted Linux
+and Windows checks are separate clean-checkout verification.
+
+Evidence: [local results](evidence/2026-12-05-pr-reconciliation/local-results.json),
+[independent review](evidence/2026-12-05-pr-reconciliation/INDEPENDENT-REVIEW.md),
+and [source blob hashes](evidence/2026-12-05-pr-reconciliation/SOURCE-SHA256SUMS).
+The source manifest hashes committed Git blobs at the source SHA, not Windows
+checkout line-ending transformations.
+
+Existing lint peer-range warnings remain visible; no peer-check bypass or lint
+rule suppression was added. Every actual failed check was repaired and rerun.
+An intermediate bare `tsc` selected the compatibility compiler; final native7
+checks explicitly invoke and assert the intended compiler identity.
+
+Rollback: revert the final reconciliation merge as one integration change;
+no database migration, deployment, release publication or trust-key rotation is
+part of this batch. Reverting cancellation/recovery separately must preserve its
+cleanup fence. Real KVM, live observer, production signing, measured limits/egress
+and separate-machine pilot qualification remain incomplete and unaccepted.

@@ -1,0 +1,4 @@
+{
+  "captured_output_sha256": "e7c87daa6def1dea9b953d3f73beeef58cfe99209c300644a07625e7abe8b38a",
+  "output": "\n> workflo-dashboard@0.1.0 lint\n> eslint . --max-warnings=0\n\n[rtk] /!\\ No hook installed \u2014 run `rtk init -g` for automatic token savings\n"
+}

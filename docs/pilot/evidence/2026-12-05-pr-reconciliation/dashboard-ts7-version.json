@@ -1,0 +1,11 @@
+{
+  "command": [
+    "rtk",
+    "proxy",
+    "node",
+    "apps/dashboard/scripts/check-typescript-toolchain.mjs",
+    "--version"
+  ],
+  "exit_code": 0,
+  "seconds": 0.53
+}

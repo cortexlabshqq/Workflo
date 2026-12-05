@@ -1,0 +1,4 @@
+{
+  "captured_output_sha256": "15f46b1fa05198a60754aaba650a6b826779d27ac8be3d35dd9aa2acf8d3062b",
+  "output": "{\n  \"auditReportVersion\": 2,\n  \"vulnerabilities\": {},\n  \"metadata\": {\n    \"vulnerabilities\": {\n      \"info\": 0,\n      \"low\": 0,\n      \"moderate\": 0,\n      \"high\": 0,\n      \"critical\": 0,\n      \"total\": 0\n    },\n    \"dependencies\": {\n      \"prod\": 60,\n      \"dev\": 418,\n      \"optional\": 107,\n      \"peer\": 1,\n      \"peerOptional\": 0,\n      \"total\": 515\n    }\n  }\n}\n[rtk] /!\\ No hook installed \u2014 run `rtk init -g` for automatic token savings\n"
+}

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "rtk",
+    "proxy",
+    "pnpm",
+    "install",
+    "--frozen-lockfile",
+    "--store-dir",
+    "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\pnpm-store"
+  ],
+  "exit_code": 0,
+  "seconds": 3.04
+}
