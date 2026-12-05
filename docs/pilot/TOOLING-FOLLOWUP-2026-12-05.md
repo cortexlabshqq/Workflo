@@ -58,3 +58,20 @@ Do not treat deliberate CI09 failure-injection logs as failed final gates.
 Rollback: revert the eventual integration merge. Stop rather than weaken a
 mandatory assertion or gate. Real KVM, live observer, production signer,
 measured limits/egress and separate-machine pilot acceptance remain incomplete.
+
+## Verification recorded before upload
+
+Implementation source: `57c565eed8434d48527a8824bc7134dc6a5ee605`.
+Independent GPT-6 Luna source/log review found no blocking findings; it did not
+run tests. Frozen install, seven lint tasks, seven typecheck tasks, seven test
+tasks and both full audits exited 0 on a clean checkout at this source. The
+tests total 192 passed, zero failed, one existing Linux-only skip on Windows.
+The executor's 26 tests executed freshly, including real health probes,
+snapshot-failure cleanup, and detached-daemon death. Six unchanged tasks reused
+valid Turbo cache entries; the preceding complete uncached run also passed.
+
+Logs, exact commands, review scope, original PR heads and source/evidence hashes:
+[evidence packet](evidence/2026-12-05-tooling-followup/README.md).
+Hosted PR/main and corrected dependency-updater verification are separate gates.
+These local results are VERIFIED for the stated environment and scope; they
+are not pilot ACCEPTED or proof of production microVM isolation.
