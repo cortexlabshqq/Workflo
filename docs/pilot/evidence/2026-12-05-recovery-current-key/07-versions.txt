@@ -1,0 +1,3 @@
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings
+Python 3.11.18
+psql (PostgreSQL) 15.20 (Debian 15.20-0+deb12u1)

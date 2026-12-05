@@ -203,6 +203,27 @@ class M1RunnerLease(Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
 
 
+class M1AttemptResolution(Base):
+    """Durable stop intent and independently verified capacity release history."""
+
+    __tablename__ = "m1_attempt_resolutions"
+    __table_args__ = (ForeignKeyConstraint(
+        ["attempt_id", "run_id", "project_id"],
+        ["m1_run_attempts.id", "m1_run_attempts.run_id", "m1_run_attempts.project_id"],
+        ondelete="CASCADE",
+    ),)
+
+    attempt_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    run_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    project_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    runner_key_digest: Mapped[str | None] = mapped_column(String(71), nullable=True)
+    assignment_key_digest: Mapped[str | None] = mapped_column(String(71), nullable=True)
+    cancel_requested_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    observation_digest: Mapped[str | None] = mapped_column(String(71), nullable=True)
+    observation_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+
+
 class M1WorkerProgress(Base):
     """Fenced heartbeat sequence and immutable worker report for an M1 lease."""
 

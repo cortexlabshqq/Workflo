@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/tmp/workflo-pilot-20261205-venv/bin/python",
+    "packages/workflo-schema/scripts/export_schemas.py",
+    "--check"
+  ],
+  "cwd": "/mnt/c/Users/21330/Documents/workflo/.worktrees/pilot-14day",
+  "exit_code": 0,
+  "postgres": false,
+  "environment": "LOCAL_INTEGRATION_TESTED (WSL2; not real KVM qualification)"
+}

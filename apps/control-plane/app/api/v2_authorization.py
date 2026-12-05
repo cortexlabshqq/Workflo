@@ -11,13 +11,15 @@ from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
 from app.core.crypto import utc_now, verify_access_token, verify_token
 from app.core.rate_limit import check_credential_rate_limit
 from app.db.database import get_db
-from app.db.models import M1DispatchIntent, M1Run, M1RunAttempt, M1WorkerProgress, NativeOAuthGrant, OAuthToken, Project, User
-from app.services import m1_admission, m1_runner_claims
+from app.db.models import M1AttemptResolution, M1DispatchIntent, M1Run, M1RunAttempt, M1WorkerProgress, NativeOAuthGrant, OAuthToken, Project, User
+from app.services import m1_admission, m1_cancellation, m1_publications, m1_recovery, m1_runner_claims
 from app.services.native_oauth import NATIVE_AUDIENCE, NATIVE_CLIENT, OPERATOR_SCOPE, is_personal_owner, personal_project
 from workflo_schema.contracts.m1_lease import CLAIM_PATH, WorkerCompletionRequest, WorkerHeartbeat
+from workflo_schema.contracts.m1_recovery import SignedAttemptCleanup
 
 
 router = APIRouter(prefix="/v2", tags=["M1 authorization"])
@@ -203,8 +205,17 @@ async def create_run(request: Request, principal: RunWriter, db: Database):
     return output
 
 
+async def run_publication(db: AsyncSession, run: M1Run, progress: M1WorkerProgress | None,
+                          request: Request, principal: Principal):
+    return await m1_publications.published_receipt(
+        db, run, progress, organization_id=principal.project.org_id,
+        directory=settings.m1_receipt_publication_dir, trust_key_path=settings.m1_receipt_public_key_path,
+        runner_trust=request.app.state.m1_trust, observer_key_path=settings.m1_evidence_observer_key_path,
+    )
+
+
 @router.get("/runs/{run_id}")
-async def get_run(run_id: str, principal: RunReader, db: Database):
+async def get_run(run_id: str, request: Request, principal: RunReader, db: Database):
     run = await check_run_project(run_id, principal, db)
     attempts = (await db.execute(select(M1RunAttempt, M1DispatchIntent.runner_id).outerjoin(
         M1DispatchIntent, (M1DispatchIntent.attempt_id == M1RunAttempt.id)
@@ -213,37 +224,98 @@ async def get_run(run_id: str, principal: RunReader, db: Database):
         .order_by(M1RunAttempt.number))).all()
     if not attempts:
         raise unavailable()
-    progress = await db.scalar(select(M1WorkerProgress).where(
-        M1WorkerProgress.project_id == run.project_id, M1WorkerProgress.attempt_id == attempts[-1][0].id,
-    ))
+    progress = await m1_publications.latest_worker_report(db, run)
+    try:
+        publication = await run_publication(db, run, progress, request, principal)
+    except m1_admission.AdmissionRejected:
+        publication = None
+    control = await db.get(M1AttemptResolution, attempts[-1][0].id)
     return {
-        "run_id": run.id, "state": attempts[-1][0].state, "cancel_requested": False,
+        "run_id": run.id, "state": attempts[-1][0].state,
+        "cancel_requested": control is not None and control.cancel_requested_at is not None,
         "attempts": [{"attempt_id": attempt.id, "number": attempt.number, "state": attempt.state,
                       "runner_id": runner_id, "sandbox_id": None, "started_at": None}
                      for attempt, runner_id in attempts],
-        "outcome": None, "source": run.request_json["source"],
-        "policy_digest": run.request_json["policy"]["digest"], "receipt_available": False,
-        "updated_at": m1_admission.timestamp(run.created_at),
-        "worker_completion_status": "recorded" if progress and progress.submitted_at else None,
+        "outcome": publication.payload.outcome.model_dump(mode="json") if publication else None,
+        "source": run.request_json["source"],
+        "policy_digest": run.request_json["policy"]["digest"], "receipt_available": publication is not None,
+        "updated_at": m1_admission.timestamp(max(filter(None, (
+            run.created_at, progress.submitted_at if progress else None,
+            control.cancel_requested_at if control else None, control.resolved_at if control else None,
+        )))),
+        "worker_completion_status": "recorded" if progress else None,
     }
 
 
 @router.post("/runs/{run_id}/cancel")
 async def cancel_run(run_id: str, principal: RunWriter, db: Database):
-    await check_run_project(run_id, principal, db)
-    raise unavailable()
+    run = await check_run_project(run_id, principal, db)
+    try:
+        return await m1_cancellation.cancel(db, run, actor_id=principal.user.id, organization_id=principal.project.org_id)
+    except m1_admission.AdmissionRejected as exc:
+        raise M1AuthorizationError(exc.status, exc.code, str(exc)) from None
 
 
 @router.get("/runs/{run_id}/receipt")
-async def get_receipt(run_id: str, principal: ReceiptReader, db: Database):
-    await check_run_project(run_id, principal, db)
-    raise unavailable()
+async def get_receipt(run_id: str, request: Request, principal: ReceiptReader, db: Database):
+    run = await check_run_project(run_id, principal, db)
+    progress = await m1_publications.latest_worker_report(db, run)
+    try:
+        publication = await run_publication(db, run, progress, request, principal)
+    except m1_admission.AdmissionRejected as exc:
+        raise M1AuthorizationError(exc.status, exc.code, str(exc)) from None
+    if publication is None:
+        raise hidden_resource()
+    return Response(publication.body, media_type=m1_publications.MEDIA_TYPE, headers={"Cache-Control": "no-store"})
+
+
+@router.post("/runs/{run_id}/recovery")
+async def recover_run(run_id: str, request: Request, principal: Operator, db: Database):
+    run = await check_run_project(run_id, principal, db)
+    try:
+        proof = SignedAttemptCleanup.model_validate_json(await bounded_body(request))
+    except ValidationError:
+        raise M1AuthorizationError(400, "INVALID_REQUEST", "A signed attempt cleanup statement is required.") from None
+    try:
+        return await m1_recovery.recover(
+            db, run, proof, trust=request.app.state.m1_trust,
+            observer_path=settings.m1_evidence_observer_key_path, receipt_key_path=settings.m1_receipt_public_key_path,
+            actor_id=principal.user.id, organization_id=principal.project.org_id,
+        )
+    except m1_admission.AdmissionRejected as exc:
+        raise M1AuthorizationError(exc.status, exc.code, str(exc)) from None
 
 
 @router.get("/runs/{run_id}/evidence")
 async def get_evidence(run_id: str, principal: EvidenceReader, db: Database):
-    await check_run_project(run_id, principal, db)
-    raise unavailable()
+    run = await check_run_project(run_id, principal, db)
+    progress = await m1_publications.latest_worker_report(db, run)
+    if progress is None:
+        raise hidden_resource()
+    return JSONResponse(m1_publications.evidence_view(run_id, progress), headers={"Cache-Control": "no-store"})
+
+
+@router.get("/runs/{run_id}/evidence/worker-bundle")
+async def get_worker_bundle(run_id: str, principal: EvidenceReader, db: Database):
+    run = await check_run_project(run_id, principal, db)
+    progress = await m1_publications.latest_worker_report(db, run)
+    worker = m1_publications.worker_report(progress).evidence if progress else None
+    if worker is None:
+        raise hidden_resource()
+    return Response(worker.canonical(), media_type="application/json", headers={"Cache-Control": "no-store"})
+
+
+@router.get("/runs/{run_id}/evidence/bundle")
+async def get_verified_bundle(run_id: str, request: Request, principal: EvidenceReader, db: Database):
+    run = await check_run_project(run_id, principal, db)
+    progress = await m1_publications.latest_worker_report(db, run)
+    try:
+        publication = await run_publication(db, run, progress, request, principal)
+    except m1_admission.AdmissionRejected as exc:
+        raise M1AuthorizationError(exc.status, exc.code, str(exc)) from None
+    if publication is None or publication.evidence is None:
+        raise hidden_resource()
+    return Response(publication.evidence, media_type="application/json", headers={"Cache-Control": "no-store"})
 
 
 @router.post("/runner-enrollments")

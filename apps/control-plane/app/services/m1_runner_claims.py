@@ -18,7 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.crypto import utc_now
 from app.db.database import set_tenant_context
-from app.db.models import AuditEvent, M1DispatchIntent, M1Run, M1RunAttempt, M1RunnerLease, M1RunnerNonce, M1RunnerPresence, M1WorkerProgress, Project
+from app.db.models import AuditEvent, M1AttemptResolution, M1DispatchIntent, M1Run, M1RunAttempt, M1RunnerLease, M1RunnerNonce, M1RunnerPresence, M1WorkerProgress, Project
 from app.services.m1_admission import AdmissionModel, AdmissionRejected, Digest, Identifier, require_store, timestamp
 from app.services.m1_trust import M1Trust, ProjectApproval, RunnerRegistration, TrustConfig, hash_bytes
 from workflo_schema.contracts import LifecycleState
@@ -135,6 +135,10 @@ async def claim(db: AsyncSession, header: str, trust: M1Trust) -> dict | None:
     # A lease stays exclusive even after expiry, until teardown/fencing can resolve it.
     occupied = await db.scalar(select(M1RunnerLease.attempt_id).where(
         M1RunnerLease.project_id == project_id, M1RunnerLease.runner_id == request.sub,
+        ~select(M1AttemptResolution.attempt_id).where(
+            M1AttemptResolution.attempt_id == M1RunnerLease.attempt_id,
+            M1AttemptResolution.resolved_at.is_not(None),
+        ).exists(),
     ).limit(1))
     if occupied is not None:
         await db.commit()
@@ -159,7 +163,7 @@ async def claim(db: AsyncSession, header: str, trust: M1Trust) -> dict | None:
             ~select(M1RunnerLease.attempt_id).where(M1RunnerLease.attempt_id == M1DispatchIntent.attempt_id).exists(),
         )
         .order_by(M1DispatchIntent.created_at, M1DispatchIntent.attempt_id)
-        .limit(1).with_for_update(of=M1DispatchIntent, skip_locked=True)
+        .limit(1).with_for_update(of=[M1DispatchIntent, M1RunAttempt], skip_locked=True)
     )
     selected = (await db.execute(candidates)).one_or_none()
     if selected is None:
@@ -184,6 +188,10 @@ async def claim(db: AsyncSession, header: str, trust: M1Trust) -> dict | None:
     public_key = signing_key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
     signature = signing_key.sign(ASSIGNMENT_CONTEXT + canonical_bytes(assignment))
     db.add(lease)
+    db.add(M1AttemptResolution(
+        attempt_id=attempt.id, run_id=run.id, project_id=project_id,
+        runner_key_digest=registration.key_digest, assignment_key_digest=hash_bytes(public_key),
+    ))
     db.add(AuditEvent(
         actor_type="runner", actor_id=request.sub, organization_id=operation.organization, project_id=project_id,
         action="run.assigned", resource_type="m1_run", resource_id=run.id, outcome="success",
@@ -212,12 +220,21 @@ async def update_lease(
     if found is None:
         raise AdmissionRejected(404, "RESOURCE_NOT_FOUND", "Resource not found.")
     lease, attempt = found
+    control = await db.get(M1AttemptResolution, attempt_id)
+    if control is not None and control.resolved_at is not None:
+        raise AdmissionRejected(409, "LEASE_EXPIRED", "The attempt lease is no longer valid.")
     if lease.fencing_token != payload.fencing_token:
         raise AdmissionRejected(409, "LEASE_EXPIRED", "The attempt lease is no longer valid.")
 
     progress = await db.get(M1WorkerProgress, attempt_id)
     submission = payload if isinstance(payload, WorkerCompletionRequest) else None
-    fingerprint = digest_of(submission.model_dump(mode="json")) if submission else None
+    report_payload = None
+    fingerprint = None
+    if submission is not None:
+        # Preserve the historical digest for clients whose report predates bundles.
+        excluded = {"result": {"evidence"}} if submission.result.evidence is None else None
+        report_payload = submission.model_dump(mode="json", exclude=excluded)
+        fingerprint = digest_of(report_payload)
     if progress and progress.completion_digest is not None:
         if submission and progress.completion_digest == fingerprint:
             await db.commit()
@@ -235,9 +252,25 @@ async def update_lease(
     if submission:
         if progress.heartbeat_at is None:
             raise AdmissionRejected(409, "INVALID_STATE", "A lease heartbeat must precede completion.")
+        if submission.result.status == "cancelled" and (control is None or control.cancel_requested_at is None):
+            raise AdmissionRejected(409, "INVALID_STATE", "Cancellation was not requested for this attempt.")
+        evidence = submission.result.evidence
+        if evidence is not None:
+            run = await db.scalar(select(M1Run).where(M1Run.id == lease.run_id, M1Run.project_id == project_id))
+            if run is None:
+                raise AdmissionRejected(404, "RESOURCE_NOT_FOUND", "Resource not found.")
+            source = run.request_json["source"]
+            if ((evidence.organization_id, evidence.project_id, evidence.run_id, evidence.attempt_id,
+                 evidence.sandbox_id, evidence.runner_id) != (operation.organization, project_id, lease.run_id,
+                                                              attempt_id, lease.sandbox_id, lease.runner_id)
+                or (evidence.repository, evidence.commit) != (source["repository"], source["commit"])
+                or evidence.policy_digest != run.request_json["policy"]["digest"]
+                or evidence.image_digest != run.image_digest or evidence.started_at < timestamp(run.created_at)
+                or evidence.worker_teardown.observed_at > timestamp(now + timedelta(seconds=5))):
+                raise AdmissionRejected(422, "EVIDENCE_INVALID", "Evidence does not bind the active attempt.")
         progress.sequence = payload.sequence
         progress.completion_digest = fingerprint
-        progress.completion_json = submission.result.model_dump(mode="json")
+        progress.completion_json = report_payload["result"]
         progress.submitted_at = now
         # A worker report does not supply independent verification or a receipt.
         if submission.result.status == "blocked" and attempt.state == LifecycleState.PROVISIONING.value:

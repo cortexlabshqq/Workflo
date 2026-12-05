@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/tmp/workflo-pilot-20261205-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-ra",
+    "--tb=short",
+    "--junitxml",
+    "/mnt/c/Users/21330/Documents/workflo/.worktrees/pilot-14day/docs/pilot/evidence/2026-12-05-cancellation/schema.xml"
+  ],
+  "cwd": "/mnt/c/Users/21330/Documents/workflo/.worktrees/pilot-14day/packages/workflo-schema",
+  "exit_code": 0,
+  "postgres": false,
+  "environment": "LOCAL_INTEGRATION_TESTED (WSL2; not real KVM qualification)"
+}
