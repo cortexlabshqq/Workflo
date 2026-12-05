@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-export const uuidSchema = z.string().uuid();
+// Preserve the Zod 3 wire contract, which accepts all 8-4-4-4-12 hex IDs.
+export const uuidSchema = z.guid();
 
 export const orgIdSchema = uuidSchema;
 export const projectIdSchema = uuidSchema;

@@ -61,7 +61,7 @@ export const PublicAgentEventSchema = z.object({
   rationale: z.string().max(500).optional(),
   observationSummary: z.string().max(2000).optional(),
   policyId: z.string().max(200).optional(),
-  requestId: z.string().uuid().optional(),
+  requestId: z.guid().optional(),
   occurredAt: z.coerce.date()
 }).strict();
 
