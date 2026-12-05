@@ -84,7 +84,7 @@ async def recover(
     ):
         raise unavailable()  # Older leases lack evidence of the original signing roles.
 
-    _, assignment_key = trust.load()
+    registry, assignment_key = trust.load()
     key = observer_key(observer_path)
     key_id = hash_bytes(key.public_bytes_raw())
     presence = await db.get(M1RunnerPresence, (run.project_id, lease.runner_id))
@@ -93,6 +93,7 @@ async def recover(
         control.runner_key_digest,
         control.assignment_key_digest,
     }
+    forbidden.update(runner.key_digest for runner in registry.runners.values())
     if presence is None:
         raise unavailable()
     forbidden.add(presence.key_digest)

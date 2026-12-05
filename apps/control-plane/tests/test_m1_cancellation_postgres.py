@@ -11,7 +11,7 @@ import pytest
 from app.core.config import settings
 from app.core.crypto import utc_now
 from app.db.database import set_tenant_context
-from app.db.models import M1AttemptResolution, M1RunnerLease
+from app.db.models import M1AttemptResolution, M1RunnerLease, M1RunnerPresence
 from app.main import create_app
 from app.services.m1_trust import M1Trust, hash_bytes
 from app.services.native_oauth import OPERATOR_SCOPE
@@ -293,6 +293,83 @@ async def test_independent_cleanup_releases_slot_and_fences_old_updates(
         assert old.fencing_token == 2 and resolution.observation_json == proof
         await set_tenant_context(db, "foreign-project")
         assert not await db.scalar(select(M1AttemptResolution.attempt_id))
+
+
+@pytest.mark.parametrize("registration", ["claimed_runner", "other_project_runner"])
+async def test_current_runner_key_cannot_recover_with_stale_presence(
+    postgres_api, tmp_path, monkeypatch, registration
+):
+    base, sessions = postgres_api
+    path, signer_path, registry, _, accounts = await configure(base, tmp_path, tenants=2)
+    account, token, payload, runner, key_a = accounts[0]
+    operator = await operator_token(base, account)
+    trust = M1Trust(str(path), str(signer_path), mock_github({"calls": 0}))
+    public = tmp_path / "observer.pem"
+    monkeypatch.setattr(settings, "m1_evidence_observer_key_path", str(public))
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=create_app(m1_trust=trust)),
+        base_url="https://m1.test",
+    ) as client:
+        assert (
+            await client.post(CLAIM_PATH, headers=signed_claim(runner, key_a))
+        ).status_code == 204
+        admitted = (
+            await client.post("/v2/runs", headers=keyed(token), json=payload)
+        ).json()
+        claim = (
+            await client.post(CLAIM_PATH, headers=signed_claim(runner, key_a))
+        ).json()
+        run = f"/v2/runs/{admitted['run_id']}"
+        assert (
+            await client.post(run + "/cancel", headers=bearer(token))
+        ).status_code == 200
+        attempt = f"/v2/attempts/{admitted['attempt_id']}"
+        beat = {"fencing_token": 1, "sequence": 1}
+        assert (
+            await runner_update(client, runner, key_a, attempt + "/heartbeat", beat)
+        ).status_code == 200
+        assert (
+            await runner_update(client, runner, key_a, attempt + "/complete", {
+                **beat, "sequence": 2, "result": {"status": "cancelled"},
+            })
+        ).status_code == 200
+
+        # Rotate configuration only. Do not refresh either runner's presence.
+        key_b = Ed25519PrivateKey.generate()
+        configured_runner = runner if registration == "claimed_runner" else accounts[1][3]
+        registry["runners"][configured_runner]["public_key_hex"] = (
+            key_b.public_key().public_bytes_raw().hex()
+        )
+        path.write_text(json.dumps(registry))
+        public.write_bytes(key_b.public_key().public_bytes(
+            serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo,
+        ))
+        original_digest = hash_bytes(key_a.public_key().public_bytes_raw())
+        async with sessions.begin() as db:
+            await set_tenant_context(db, account["project_id"])
+            presence = await db.get(M1RunnerPresence, (account["project_id"], runner))
+            assert presence.key_digest == original_digest
+
+        rejected = await client.post(run + "/recovery", headers=bearer(operator),
+                                     json=cleanup_proof(claim, key_b))
+        assert rejected.status_code == 422
+        assert rejected.json()["error"]["code"] == "TEARDOWN_NOT_VERIFIED"
+        async with sessions.begin() as db:
+            await set_tenant_context(db, account["project_id"])
+            assert (await db.get(M1RunnerPresence, (account["project_id"], runner))).key_digest == original_digest
+            resolution = await db.get(M1AttemptResolution, admitted["attempt_id"])
+            assert resolution.resolved_at is None and resolution.observation_digest is None
+            assert (await db.get(M1RunnerLease, admitted["attempt_id"])).fencing_token == 1
+        status = (await client.get(run, headers=bearer(token))).json()
+        assert status["state"] == "CANCEL_REQUESTED" and status["receipt_available"] is False
+
+        independent = Ed25519PrivateKey.generate()
+        public.write_bytes(independent.public_key().public_bytes(
+            serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo,
+        ))
+        recovered = await client.post(run + "/recovery", headers=bearer(operator),
+                                      json=cleanup_proof(claim, independent))
+        assert recovered.status_code == 200 and recovered.json()["slot_released"] is True
 
 
 async def test_expired_runner_requires_new_independent_cleanup(
