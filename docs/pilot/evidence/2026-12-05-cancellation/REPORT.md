@@ -34,7 +34,7 @@ Independent sensitive-change review and owner acceptance remain open.
 
 ## Verification results
 
-All commands below exited 0 in their final run. `*.command.json`, `*.log`, and
+All commands below exited 0 in their final run. `*.command.json`, `*.txt`, and
 JUnit XML retain exact commands/results for the main suites. No failing test was
 skipped, weakened, marked xfail or changed to continue-on-error.
 
