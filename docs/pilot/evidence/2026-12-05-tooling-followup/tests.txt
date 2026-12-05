@@ -1,0 +1,191 @@
+
+> workflo@ test C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation
+> turbo run test
+
+
+   • turbo 2.11.13
+   • Packages in scope: @cortexstudio/workflo, @workflo/contracts, @workflo/db, @workflo/events, @workflo/executor, @workflo/ingestor, @workflo/sandbox, workflo-dashboard
+   • Running test in 8 packages
+   • Remote caching disabled, using shared worktree cache
+
+@workflo/contracts:test: cache hit, replaying logs 3d16da58662a8a54
+@workflo/ingestor:test: cache hit, replaying logs 35dd758bcbf1ab5b
+@cortexstudio/workflo:test: cache hit, replaying logs 17c97003947c979b
+@workflo/contracts:test:
+@workflo/contracts:test: > @workflo/contracts@0.0.1 test C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation\packages\contracts
+@workflo/contracts:test: > vitest run
+@workflo/contracts:test:
+@workflo/contracts:test:
+@workflo/contracts:test:  RUN  v5.1.2 C:/Users/21330/Documents/workflo/.worktrees/pr-reconciliation/packages/contracts
+@workflo/contracts:test:
+@workflo/contracts:test:  ✓ tests/agentic.test.ts (5 tests) 32ms
+@workflo/contracts:test:  ✓ tests/receipt.test.ts (9 tests) 14ms
+@workflo/contracts:test:  ✓ tests/ids.test.ts (9 tests) 11ms
+@workflo/contracts:test:  ✓ tests/explorer.test.ts (12 tests) 13ms
+@workflo/contracts:test:  ✓ tests/agent-events.test.ts (13 tests) 13ms
+@workflo/contracts:test:  ✓ tests/tool-gateway.test.ts (6 tests) 12ms
+@workflo/contracts:test:  ✓ tests/run.test.ts (14 tests) 12ms
+@workflo/contracts:test:
+@workflo/contracts:test:  Test Files  7 passed (7)
+@workflo/contracts:test:       Tests  68 passed (68)
+@workflo/contracts:test:    Start at  16:14:02
+@workflo/contracts:test:    Duration  1.53s (import 75%, transform 19%, worker 3%, tests 2%)
+@workflo/contracts:test:
+@workflo/ingestor:test:
+@workflo/ingestor:test: > @workflo/ingestor@0.0.1 test C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation\packages\ingestor
+@workflo/ingestor:test: > vitest run
+@workflo/ingestor:test:
+@workflo/ingestor:test:
+@workflo/ingestor:test:  RUN  v5.1.2 C:/Users/21330/Documents/workflo/.worktrees/pr-reconciliation/packages/ingestor
+@workflo/ingestor:test:
+@workflo/ingestor:test:  ✓ tests/url.test.ts (4 tests) 7ms
+@workflo/ingestor:test:  ✓ tests/ingest.test.ts (7 tests) 4111ms
+@workflo/ingestor:test:    ✓ ingestor against a real local git remote (4)
+@workflo/ingestor:test:      ✓ resolves main → immutable SHA, pins clone, verifies HEAD, detects node project 1144ms
+@workflo/ingestor:test:      ✓ pins despite the branch moving after resolution 1093ms
+@workflo/ingestor:test:      ✓ unknown ref fails loudly 534ms
+@workflo/ingestor:test:      ✓ full ingest() returns provenance + profile through the schema 1313ms
+@workflo/ingestor:test:
+@workflo/ingestor:test:  Test Files  2 passed (2)
+@workflo/ingestor:test:       Tests  11 passed (11)
+@workflo/ingestor:test:    Start at  16:14:02
+@workflo/ingestor:test:    Duration  5.45s (tests 84%, import 12%, transform 3%)
+@workflo/ingestor:test:
+@workflo/sandbox:test: cache hit, replaying logs 8e64540cc3b77a9b
+@workflo/db:test: cache hit, replaying logs 545922fc73b283db
+@workflo/events:test: cache hit, replaying logs d86ae4c3db3c4222
+@cortexstudio/workflo:test:
+@cortexstudio/workflo:test: > @cortexstudio/workflo@1.1.1 test C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation\packages\npm-workflo
+@cortexstudio/workflo:test: > node scripts/smoke-test.js
+@cortexstudio/workflo:test:
+@cortexstudio/workflo:test:   ok  bin/workflo.js exists
+@cortexstudio/workflo:test:   ok  scripts/postinstall.js exists
+@cortexstudio/workflo:test:   ok  scripts/build-wheels.py exists
+@cortexstudio/workflo:test:   ok  vendor/manifest.json exists
+@cortexstudio/workflo:test:   ok  manifest lists wheels
+@cortexstudio/workflo:test:   ok  vendor/workflo_schema-1.1.1-py3-none-any.whl
+@cortexstudio/workflo:test:   ok  vendor/sandbox_runtime-0.1.0-py3-none-any.whl
+@cortexstudio/workflo:test:   ok  vendor/sandbox_isolation-1.1.1-py3-none-any.whl
+@cortexstudio/workflo:test:   ok  vendor/workflo_probe_engine-1.1.1-py3-none-any.whl
+@cortexstudio/workflo:test:   ok  vendor/workflo_executor-1.1.1-py3-none-any.whl
+@cortexstudio/workflo:test:   ok  vendor/cortex_auth-1.1.1-py3-none-any.whl
+@cortexstudio/workflo:test:   ok  vendor/workflo_supervisor-0.1.0-py3-none-any.whl
+@cortexstudio/workflo:test:   ok  vendor/workflo_cli-1.1.1-py3-none-any.whl
+@cortexstudio/workflo:test:   ok  no stray wheels
+@cortexstudio/workflo:test:   ok  wheel count == 8
+@cortexstudio/workflo:test:   ok  CLI wheel installed last
+@cortexstudio/workflo:test:
+@cortexstudio/workflo:test: All package checks passed.
+@workflo/sandbox:test:
+@workflo/sandbox:test: > @workflo/sandbox@0.0.1 test C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation\packages\sandbox
+@workflo/sandbox:test: > vitest run
+@workflo/sandbox:test:
+@workflo/sandbox:test:
+@workflo/sandbox:test:  RUN  v5.1.2 C:/Users/21330/Documents/workflo/.worktrees/pr-reconciliation/packages/sandbox
+@workflo/sandbox:test:
+@workflo/sandbox:test:  ✓ tests/platform.test.ts (5 tests | 1 skipped) 5ms
+@workflo/sandbox:test:  ✓ tests/netns.test.ts (3 tests) 6ms
+@workflo/sandbox:test:  ✓ tests/provisioner-teardown.test.ts (7 tests) 68ms
+@workflo/sandbox:test:  ✓ tests/bwrap.test.ts (5 tests) 42ms
+@workflo/sandbox:test:  ✓ tests/cgroups.test.ts (7 tests) 20ms
+@workflo/sandbox:test:  ✓ tests/policies.test.ts (8 tests) 29ms
+@workflo/sandbox:test:
+@workflo/sandbox:test:  Test Files  6 passed (6)
+@workflo/sandbox:test:       Tests  34 passed | 1 skipped (35)
+@workflo/sandbox:test:    Start at  16:14:02
+@workflo/sandbox:test:    Duration  1.59s (import 75%, transform 17%, tests 6%, worker 2%)
+@workflo/sandbox:test:
+@workflo/executor:test: cache miss, executing e486bcec327b748f
+@workflo/db:test:
+@workflo/db:test: > @workflo/db@0.0.1 test C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation\packages\db
+@workflo/db:test: > vitest run
+@workflo/db:test:
+@workflo/db:test:
+@workflo/db:test:  RUN  v5.1.2 C:/Users/21330/Documents/workflo/.worktrees/pr-reconciliation/packages/db
+@workflo/db:test:
+@workflo/db:test:  ✓ tests/migrations.test.ts (4 tests) 549ms
+@workflo/db:test:  ✓ tests/github-connections.test.ts (3 tests) 614ms
+@workflo/db:test:    ✓ github_connections: credential separation (3)
+@workflo/db:test:      ✓ accepts a credential reference (vault://...) 306ms
+@workflo/db:test:  ✓ tests/receipts.test.ts (3 tests) 690ms
+@workflo/db:test:    ✓ receipts: immutable cryptographic artifacts (3)
+@workflo/db:test:      ✓ stores a contract-valid receipt and refuses a second one for the run 318ms
+@workflo/db:test:  ✓ tests/findings.test.ts (3 tests) 717ms
+@workflo/db:test:    ✓ findings: hypothesis -> judge judgment (3)
+@workflo/db:test:      ✓ propose → CONFIRMED via judge function, then immutable 357ms
+@workflo/db:test:  ✓ tests/inference-audit-evidence.test.ts (3 tests) 882ms
+@workflo/db:test:    ✓ inference_usage telemetry (1)
+@workflo/db:test:      ✓ records measurements; rejects negative values 324ms
+@workflo/db:test:    ✓ audit log durability (1)
+@workflo/db:test:      ✓ survives a caller transaction rollback (denied ops remain recorded) 354ms
+@workflo/db:test:  ✓ tests/run-lifecycle.test.ts (4 tests) 962ms
+@workflo/db:test:  ✓ tests/append-only.test.ts (3 tests) 1103ms
+@workflo/db:test:    ✓ append-only enforcement (3)
+@workflo/db:test:      ✓ app role cannot UPDATE/DELETE evidence_events, audit_logs, inference_usage, receipts 429ms
+@workflo/db:test:      ✓ triggers block mutation even for the table owner (superuser) 366ms
+@workflo/db:test:      ✓ appended evidence events keep seq ordering and hash links 305ms
+@workflo/db:test:  ✓ tests/rls.test.ts (4 tests) 1159ms
+@workflo/db:test:    ✓ RLS tenant isolation (4)
+@workflo/db:test:      ✓ tenant A cannot see tenant B projects/runs/findings/receipts/audit 485ms
+@workflo/db:test:
+@workflo/db:test:  Test Files  8 passed (8)
+@workflo/db:test:       Tests  27 passed (27)
+@workflo/db:test:    Start at  16:14:02
+@workflo/db:test:    Duration  52.75s (tests 46%, import 31%, transform 22%, worker 1%)
+@workflo/db:test:
+@workflo/events:test:
+@workflo/events:test: > @workflo/events@0.0.1 test C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation\packages\events
+@workflo/events:test: > vitest run
+@workflo/events:test:
+@workflo/events:test:
+@workflo/events:test:  RUN  v5.1.2 C:/Users/21330/Documents/workflo/.worktrees/pr-reconciliation/packages/events
+@workflo/events:test:
+@workflo/events:test:  ✓ tests/hash-chain.test.ts (8 tests) 43ms
+@workflo/events:test:  ✓ tests/canonical-json-parity.test.ts (3 tests) 7ms
+@workflo/events:test:  ✓ tests/consumer-projection.test.ts (3 tests) 615ms
+@workflo/events:test:  ✓ tests/concurrency.test.ts (1 test) 777ms
+@workflo/events:test:    ✓ ledger: concurrency (1)
+@workflo/events:test:      ✓ 12 concurrent appends to the same run serialize to a valid chain 775ms
+@workflo/events:test:  ✓ tests/ledger.test.ts (11 tests) 2398ms
+@workflo/events:test:    ✓ ledger: normal chain (2)
+@workflo/events:test:      ✓ append is atomic: a mismatched prevHash writes nothing 302ms
+@workflo/events:test:
+@workflo/events:test:  Test Files  5 passed (5)
+@workflo/events:test:       Tests  26 passed (26)
+@workflo/events:test:    Start at  16:14:02
+@workflo/events:test:    Duration  55.54s (tests 45%, transform 30%, import 24%, worker 1%)
+@workflo/events:test:
+@workflo/executor:test:
+@workflo/executor:test: > @workflo/executor@0.0.1 test C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation\packages\executor
+@workflo/executor:test: > vitest run
+@workflo/executor:test:
+@workflo/executor:test:
+@workflo/executor:test:  RUN  v5.1.2 C:/Users/21330/Documents/workflo/.worktrees/pr-reconciliation/packages/executor
+@workflo/executor:test:
+@workflo/executor:test:  ✓ tests/adversarial.test.ts (5 tests) 46094ms
+@workflo/executor:test:    ✓ adversarial execution paths (5)
+@workflo/executor:test:      ✓ cleans known roots after snapshot failure and never reports verified teardown 9980ms
+@workflo/executor:test:      ✓ app crashes at startup → CRASHED → run FAILED → teardown still verified 7662ms
+@workflo/executor:test:      ✓ app never listens → READY_TIMEOUT → FAILED 10047ms
+@workflo/executor:test:      ✓ tests fail → TEST_RESULTS FAILED, run is NOT infra-failed 8772ms
+@workflo/executor:test:      ✓ child daemon does not survive teardown 9632ms
+@workflo/executor:test:  ✓ tests/golden.test.ts (1 test) 8957ms
+@workflo/executor:test:    ✓ golden path: fixture repo → READY → tests PASS → teardown VERIFIED → chain VALID (1)
+@workflo/executor:test:      ✓ full pipeline emits a verifiable ledger 8955ms
+@workflo/executor:test:  ✓ tests/health-result.test.ts (5 tests) 969ms
+@workflo/executor:test:    ✓ health probe against a real server (3)
+@workflo/executor:test:      ✓ READY_TIMEOUT when nothing listens 653ms
+@workflo/executor:test:  ✓ tests/process-utils.test.ts (10 tests) 180ms
+@workflo/executor:test:  ✓ tests/env-policy.test.ts (5 tests) 3ms
+@workflo/executor:test:
+@workflo/executor:test:  Test Files  5 passed (5)
+@workflo/executor:test:       Tests  26 passed (26)
+@workflo/executor:test:    Start at  16:19:03
+@workflo/executor:test:    Duration  106.41s (tests 98%, import 2%)
+@workflo/executor:test:
+
+ Tasks:    7 successful, 7 total
+Cached:    6 cached, 7 total
+  Time:    1m48.005s
+
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

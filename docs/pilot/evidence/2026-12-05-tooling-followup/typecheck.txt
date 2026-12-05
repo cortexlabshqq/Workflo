@@ -1,0 +1,52 @@
+
+> workflo@ typecheck C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation
+> turbo run typecheck
+
+
+   • turbo 2.11.13
+   • Packages in scope: @cortexstudio/workflo, @workflo/contracts, @workflo/db, @workflo/events, @workflo/executor, @workflo/ingestor, @workflo/sandbox, workflo-dashboard
+   • Running typecheck in 8 packages
+   • Remote caching disabled, using shared worktree cache
+
+@workflo/executor:typecheck: cache miss, executing 64141b9b0c8c0b1f
+workflo-dashboard:typecheck: cache hit, replaying logs 04c0427d08a63eb0
+@workflo/ingestor:typecheck: cache hit, replaying logs cfaad33e02008878
+workflo-dashboard:typecheck:
+workflo-dashboard:typecheck: > workflo-dashboard@0.1.0 typecheck C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation\apps\dashboard
+workflo-dashboard:typecheck: > node scripts/check-typescript-toolchain.mjs --noEmit
+workflo-dashboard:typecheck:
+workflo-dashboard:typecheck: Tooling API 6.0.2; Version 7.0.2
+@workflo/events:typecheck: cache hit, replaying logs e8b8a8b952faec0d
+@workflo/ingestor:typecheck:
+@workflo/ingestor:typecheck: > @workflo/ingestor@0.0.1 typecheck C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation\packages\ingestor
+@workflo/ingestor:typecheck: > tsc --noEmit
+@workflo/ingestor:typecheck:
+@workflo/db:typecheck: cache hit, replaying logs c37a9626ac67c714
+@workflo/events:typecheck:
+@workflo/events:typecheck: > @workflo/events@0.0.1 typecheck C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation\packages\events
+@workflo/events:typecheck: > tsc --noEmit
+@workflo/events:typecheck:
+@workflo/contracts:typecheck: cache hit, replaying logs e1640b2c03afa590
+@workflo/db:typecheck:
+@workflo/db:typecheck: > @workflo/db@0.0.1 typecheck C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation\packages\db
+@workflo/db:typecheck: > tsc --noEmit
+@workflo/db:typecheck:
+@workflo/sandbox:typecheck: cache hit, replaying logs 75788149f8ff15f1
+@workflo/contracts:typecheck:
+@workflo/contracts:typecheck: > @workflo/contracts@0.0.1 typecheck C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation\packages\contracts
+@workflo/contracts:typecheck: > tsc --noEmit
+@workflo/contracts:typecheck:
+@workflo/sandbox:typecheck:
+@workflo/sandbox:typecheck: > @workflo/sandbox@0.0.1 typecheck C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation\packages\sandbox
+@workflo/sandbox:typecheck: > tsc --noEmit
+@workflo/sandbox:typecheck:
+@workflo/executor:typecheck:
+@workflo/executor:typecheck: > @workflo/executor@0.0.1 typecheck C:\Users\21330\Documents\workflo\.worktrees\pr-reconciliation\packages\executor
+@workflo/executor:typecheck: > tsc --noEmit
+@workflo/executor:typecheck:
+
+ Tasks:    7 successful, 7 total
+Cached:    6 cached, 7 total
+  Time:    2.456s
+
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

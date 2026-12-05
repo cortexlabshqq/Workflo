@@ -162,6 +162,15 @@ describe("adversarial execution paths", () => {
     try {
       const t = await makeExecFixture(db, "daemon");
       const pidFile = path.join(t.destRoot, "child.pid");
+      const cleanupCommands: unknown[] = [];
+      const originalExec = t.runner.exec.bind(t.runner);
+      const exec = vi.spyOn(t.runner, "exec").mockImplementation(async (command, args, options) => {
+        const result = await originalExec(command, args, options);
+        if (["powershell.exe", "taskkill", "tasklist", "ps"].includes(command)) {
+          cleanupCommands.push({ command, args, ...result });
+        }
+        return result;
+      });
       const ledger = new EvidenceLedger(db);
       const report = await runExecutionPipeline({
         ctx: t.ctx, db, ledger, runner: t.runner, runId: t.runId,
@@ -173,7 +182,8 @@ describe("adversarial execution paths", () => {
       });
       expect(report.readiness).toBe("READY");
       expect(report.testOutcome).toBe("PASSED");
-      expect(report.teardownVerified).toBe(true);
+      exec.mockRestore();
+      expect(report.teardownVerified, JSON.stringify({ report, cleanupCommands })).toBe(true);
 
       // The daemon child pid must be dead.
       const daemonPid = Number(await readFile(pidFile, "utf8"));

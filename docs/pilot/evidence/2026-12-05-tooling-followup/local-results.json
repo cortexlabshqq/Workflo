@@ -1,0 +1,87 @@
+[
+  {
+    "check": "frozen-pnpm",
+    "command": [
+      "rtk",
+      "proxy",
+      "pnpm",
+      "install",
+      "--frozen-lockfile",
+      "--store-dir",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\pnpm-store"
+    ],
+    "source_head": "57c565eed8434d48527a8824bc7134dc6a5ee605",
+    "dirty": "",
+    "exit_code": 0,
+    "seconds": 2.95
+  },
+  {
+    "check": "lint",
+    "command": [
+      "rtk",
+      "proxy",
+      "pnpm",
+      "lint"
+    ],
+    "source_head": "57c565eed8434d48527a8824bc7134dc6a5ee605",
+    "dirty": "",
+    "exit_code": 0,
+    "seconds": 4.92
+  },
+  {
+    "check": "typecheck",
+    "command": [
+      "rtk",
+      "proxy",
+      "pnpm",
+      "typecheck"
+    ],
+    "source_head": "57c565eed8434d48527a8824bc7134dc6a5ee605",
+    "dirty": "",
+    "exit_code": 0,
+    "seconds": 3.65
+  },
+  {
+    "check": "tests",
+    "command": [
+      "rtk",
+      "proxy",
+      "pnpm",
+      "test"
+    ],
+    "source_head": "57c565eed8434d48527a8824bc7134dc6a5ee605",
+    "dirty": "",
+    "exit_code": 0,
+    "seconds": 109.19
+  },
+  {
+    "check": "audit-pnpm",
+    "command": [
+      "rtk",
+      "proxy",
+      "pnpm",
+      "audit",
+      "--json"
+    ],
+    "source_head": "57c565eed8434d48527a8824bc7134dc6a5ee605",
+    "dirty": "",
+    "exit_code": 0,
+    "seconds": 1.41
+  },
+  {
+    "check": "audit-dashboard",
+    "command": [
+      "rtk",
+      "proxy",
+      "npm",
+      "audit",
+      "--prefix",
+      "apps/dashboard",
+      "--json"
+    ],
+    "source_head": "57c565eed8434d48527a8824bc7134dc6a5ee605",
+    "dirty": "",
+    "exit_code": 0,
+    "seconds": 1.82
+  }
+]
