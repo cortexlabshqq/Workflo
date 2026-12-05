@@ -1,0 +1,21 @@
+{
+  "source_commit": "0b911a7b55db04503454b8a7c4151e87a714e0cc",
+  "workflow": ".github/workflows/control-plane.yml",
+  "workflow_sha256": "08014b785be8494b3c2dce49fa2dbf72039c2c2fb32edf22f4ad99603e9f5b80",
+  "job": "postgres-m1",
+  "execution": "LOCAL_CONTAINER_JOB_STEPS, not hosted GitHub Actions",
+  "python_image": "python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1",
+  "postgres_image": "postgres:16.16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+  "source_archive_sha256": "5f5c24ada4a4dbcf8946157afb7e4af126e3ddda0ea76c46b52b9bc9259d3e04",
+  "totals": {
+    "tests": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "exit_code": 0,
+  "limitations": [
+    "GitHub checkout/setup actions replaced by local tracked source archive and pinned Python image.",
+    "No push or PR; real KVM and other pilot release gates remain incomplete."
+  ]
+}

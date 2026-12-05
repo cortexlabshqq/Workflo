@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="4.821" timestamp="2026-12-05T13:47:50.525555+05:30" hostname="ARSENE-LUPIN"><testcase classname="tests.test_m1_cancellation_postgres" name="test_current_runner_key_cannot_recover_with_stale_presence[claimed_runner]" time="1.806"><failure message="assert 200 == 422&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">tests/test_m1_cancellation_postgres.py:355: in test_current_runner_key_cannot_recover_with_stale_presence
+    assert rejected.status_code == 422
+E   assert 200 == 422
+E    +  where 200 = &lt;Response [200 OK]&gt;.status_code</failure></testcase><testcase classname="tests.test_m1_cancellation_postgres" name="test_current_runner_key_cannot_recover_with_stale_presence[other_project_runner]" time="1.352"><failure message="assert 200 == 422&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">tests/test_m1_cancellation_postgres.py:355: in test_current_runner_key_cannot_recover_with_stale_presence
+    assert rejected.status_code == 422
+E   assert 200 == 422
+E    +  where 200 = &lt;Response [200 OK]&gt;.status_code</failure></testcase></testsuite></testsuites>

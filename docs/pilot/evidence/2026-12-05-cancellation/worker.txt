@@ -1,0 +1,8 @@
+sss..................................................................... [ 44%]
+.sss.................................................................... [ 88%]
+...................                                                      [100%]
+=========================== short test summary info ============================
+SKIPPED [2] tests/integration/test_kvm_boot.py:41: /dev/kvm not rw-accessible to this identity (documented non-proof)
+SKIPPED [2] tests/integration/test_kvm_boot.py:81: slice e2e needs root (jailer chroot + nftables)
+SKIPPED [2] tests/test_m1_pinned_source.py:117: needs the Linux guest UID boundary
+157 passed, 6 skipped in 6.45s
