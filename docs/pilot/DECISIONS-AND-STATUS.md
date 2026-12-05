@@ -511,3 +511,34 @@ Run the publisher once or use `--watch`. Supply separate `--worker-dir`, `--obse
 | Linux worker suite | 157 passed, four skipped because `/dev/kvm` was unavailable. |
 
 **Remaining integration.** No `/dev/kvm` was available in the test environment. The launch still needs an authorized KVM host and image, an independently operated host observer producing measured attestations, and the real KMS/HSM adapter. Synthetic observer and signing keys exercise the data and trust boundaries. The bundle verifies embedded metadata and commitments to test output; it carries no raw stdout or JUnit bytes.
+
+## 14-day pilot — Cancellation and safe recovery (2026-12-05)
+
+Owner-authorized Codex implementation at
+`8458c539bf572a2a7dd5dbb6f631b45405252752`, based on the plan's exact
+`d0e1d39385ea86370a53c0d61f18d2ff052c57b0` implementation. The original dirty
+checkout was preserved; work is in `impl/pilot-cancellation-20261205`.
+
+M1 cancellation is now durable and scoped. Unclaimed work can be cancelled
+atomically; claimed work stays `CANCEL_REQUESTED` after worker acknowledgement.
+Operator recovery requires independently signed, fully scoped positive cleanup
+evidence, retains lease history, advances the fence, and preserves original
+signing-role separation across key rotation. Neither timeout nor worker testimony
+releases a slot. The Go client implements `cancel`. The control-plane workflow
+adds a mandatory non-owner PostgreSQL integration job with no skipped cases.
+
+Author verification: control plane **206 passed**, schema **312 passed**, receipt
+compatibility **87 passed**, worker **157 passed / 6 skipped**. Two skipped guest
+UID cases passed when rerun under the required Linux identity; four KVM checks
+remain unproven. Native race tests: **44 top-level functions and 48 subcases/seeds
+passed**; vet, formatting, module consistency and schema exports pass. Unsigned
+development builds exist for Linux amd64, macOS arm64 and Windows amd64; Linux
+repeat build is byte-identical, Linux and Windows help/version smoke checks pass.
+These are local development results, not clean-install or release acceptance.
+
+See [author evidence](evidence/2026-12-05-cancellation/REPORT.md),
+[cancellation and recovery operations](CANCELLATION-AND-RECOVERY.md), and
+[the 14-day exit tracker](14-DAY-DELIVERY-STATUS.md). Real pilot host/artifact
+selection, independent live observation, real signing, separate-machine offline
+verification, resource/egress fault qualification and independent acceptance
+remain **BLOCKED / NOT PROVEN**. No merge, deployment or release was performed.

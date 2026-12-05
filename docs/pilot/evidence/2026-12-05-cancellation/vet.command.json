@@ -1,0 +1,11 @@
+{
+  "command": [
+    "go",
+    "vet",
+    "./..."
+  ],
+  "cwd": "/mnt/c/Users/21330/Documents/workflo/.worktrees/pilot-14day/apps/workflo-cli-go",
+  "exit_code": 0,
+  "postgres": false,
+  "environment": "LOCAL_INTEGRATION_TESTED (WSL2; not real KVM qualification)"
+}
