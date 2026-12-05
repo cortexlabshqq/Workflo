@@ -10,6 +10,15 @@ branch `impl/pilot-cancellation-20261205`; the original dirty checkout is preser
 The owner explicitly authorized this Codex session's implementation ownership and
 suspended its former model-metering restriction. No external model was invoked.
 
+P1 repair follow-up: the owner subsequently requested independent GPT-6 Luna
+review. Repair `0b911a7` rejects currently configured runner keys even when
+presence still contains an earlier key. Local execution of the required
+PostgreSQL job shell steps passed **23 tests with zero skips**; Luna's bounded
+read-only review found no additional issues and did not rerun pytest. The branch
+and draft PR remain on hold. Hosted Actions has not run for the unpushed repair.
+See [the finding and repair](P1-RECOVERY-CURRENT-KEY-FINDING.md) and
+[current evidence](evidence/2026-12-05-recovery-current-key/REPORT.md).
+
 | Target | Deliverable | Current disposition / next exit evidence |
 |---|---|---|
 | 5 Dec | One repo, pytest profile, runner, owners | **BLOCKED** on the owner's non-secret pilot repository and authorized host/role references. No partner choice is invented. |

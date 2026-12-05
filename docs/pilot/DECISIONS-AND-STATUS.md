@@ -542,3 +542,28 @@ See [author evidence](evidence/2026-12-05-cancellation/REPORT.md),
 selection, independent live observation, real signing, separate-machine offline
 verification, resource/egress fault qualification and independent acceptance
 remain **BLOCKED / NOT PROVEN**. No merge, deployment or release was performed.
+
+## P1 recovery-key review repair (2026-12-05)
+
+Independent owner-supplied review found that a configured runner key could be
+accepted as a cleanup observer before runner presence refreshed. The active
+Codex implementation owner reproduced the defect with two PostgreSQL failures,
+then repaired it at `0b911a7b55db04503454b8a7c4151e87a714e0cc`: the recovery deny
+set now includes every currently configured runner key, in addition to the
+original and recorded signing-role exclusions. Regression cases cover both the
+claimed runner and another project's runner, retain the fence on rejection,
+and confirm that an independent observer still works.
+
+The cancellation suite passed **8 tests** on the isolated PostgreSQL development
+cluster. The checked-in `postgres-m1` job's four shell steps then ran locally
+with Python 3.11.18 and the pinned PostgreSQL 16.16 image: **23 passed, 0 failures,
+0 errors, 0 skipped**, including the zero-skip XML guard. This is local container
+job execution, not hosted GitHub Actions. GPT-6 Luna completed a separate
+read-only review of the exact repair commit and evidence with no additional
+findings in scope; it did not independently rerun the tests.
+
+Push and draft PR remain held for the owner's next decision. The KVM, live
+observer, production signer, resource/egress qualification and separate-machine
+verification gates remain **INCOMPLETE / NOT PROVEN**. See
+[the P1 finding](P1-RECOVERY-CURRENT-KEY-FINDING.md) and
+[repair evidence](evidence/2026-12-05-recovery-current-key/REPORT.md).

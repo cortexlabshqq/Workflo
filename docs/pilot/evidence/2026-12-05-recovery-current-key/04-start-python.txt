@@ -1,0 +1,2 @@
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings
+5251af7055ecccaad8acc14ee548bb9d9c47609a524a164ee47b4d66dec3e277

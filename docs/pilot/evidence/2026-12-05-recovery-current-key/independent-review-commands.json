@@ -1,0 +1,74 @@
+{
+  "reviewer": "GPT-6 Luna",
+  "requested_model": "gpt-6-luna",
+  "agent_task": "/root/luna_recovery_key_review",
+  "reviewed_commit": "0b911a7b55db04503454b8a7c4151e87a714e0cc",
+  "base_commit": "3ec0a2ecea264d9767cc996d88b6695335c39f62",
+  "exploratory_commands": [
+    {
+      "command": "rtk Get-Content AGENTS.md; rtk Get-Content docs/agent-workspace/WORKFLO-PILOT-MASTER-CONTEXT.md",
+      "exit_code": null,
+      "note": "Unavailable: reviewer wrapper retained output only; no inference of success."
+    },
+    {
+      "command": "rtk cat AGENTS.md; rtk cat docs/agent-workspace/WORKFLO-PILOT-MASTER-CONTEXT.md",
+      "exit_code": null,
+      "note": "Unavailable: reviewer wrapper retained output only; no inference of success."
+    },
+    {
+      "command": "rtk --help",
+      "exit_code": null,
+      "note": "Unavailable: reviewer wrapper retained output only; no inference of success."
+    },
+    {
+      "command": "rtk read AGENTS.md; rtk read docs/agent-workspace/WORKFLO-PILOT-MASTER-CONTEXT.md",
+      "exit_code": null,
+      "note": "Unavailable: reviewer wrapper retained output only; no inference of success."
+    },
+    {
+      "command": "rtk git status --short; rtk git rev-parse HEAD; rtk git show --stat --oneline --decorate --no-renames 0b911a7b55db04503454b8a7c4151e87a714e0cc; rtk git diff --no-ext-diff --unified=80 3ec0a2ecea264d9767cc996d88b6695335c39f62 0b911a7b55db04503454b8a7c4151e87a714e0cc -- apps/control-plane/app/services/m1_recovery.py apps/control-plane/tests/test_m1_cancellation_postgres.py docs/pilot/P1-RECOVERY-CURRENT-KEY-FINDING.md",
+      "exit_code": null,
+      "note": "Unavailable: reviewer wrapper retained output only; no inference of success."
+    },
+    {
+      "command": "rtk read apps/control-plane/app/services/m1_trust.py; rtk rg -n \"async def recover|m1_recovery|M1RunnerRegistry|class .*Registry|key_digest|runner_key_digest\" apps/control-plane/app tests",
+      "exit_code": null,
+      "note": "Unavailable: reviewer wrapper retained output only; no inference of success."
+    },
+    {
+      "command": "rtk ls docs/pilot/evidence/2026-12-05-recovery-current-key; rtk read docs/pilot/evidence/2026-12-05-recovery-current-key/job-result.json; rtk read docs/pilot/evidence/2026-12-05-recovery-current-key/job-commands.json; rtk read docs/pilot/evidence/2026-12-05-recovery-current-key/0b911a7b55db04503454b8a7c4151e87a714e0cc",
+      "exit_code": null,
+      "note": "Unavailable: reviewer wrapper retained output only; no inference of success."
+    },
+    {
+      "command": "rtk read docs/pilot/evidence/2026-12-05-recovery-current-key/postgres-m1.xml; rtk read docs/pilot/evidence/2026-12-05-recovery-current-key/12-job-4.txt; rtk read docs/pilot/evidence/2026-12-05-recovery-current-key/0b911a7b55db04503454b8a7c4151e87a714e0cc",
+      "exit_code": null,
+      "note": "Unavailable: reviewer wrapper retained output only; no inference of success."
+    },
+    {
+      "command": "rtk tree docs/pilot/evidence/2026-12-05-recovery-current-key; rtk git diff --check 3ec0a2ecea264d9767cc996d88b6695335c39f62 0b911a7b55db04503454b8a7c4151e87a714e0cc -- apps/control-plane/app/services/m1_recovery.py apps/control-plane/tests/test_m1_cancellation_postgres.py docs/pilot/P1-RECOVERY-CURRENT-KEY-FINDING.md; rtk git rev-parse HEAD",
+      "exit_code": null,
+      "note": "Unavailable: reviewer wrapper retained output only; no inference of success."
+    },
+    {
+      "command": "rtk find -maxdepth 1 -type f docs/pilot/evidence/2026-12-05-recovery-current-key",
+      "exit_code": null,
+      "note": "Unavailable: reviewer wrapper retained output only; no inference of success."
+    }
+  ],
+  "supplemental_checks": [
+    {
+      "command": "rtk proxy git diff --check 3ec0a2ecea264d9767cc996d88b6695335c39f62 0b911a7b55db04503454b8a7c4151e87a714e0cc -- apps/control-plane/app/services/m1_recovery.py apps/control-plane/tests/test_m1_cancellation_postgres.py docs/pilot/P1-RECOVERY-CURRENT-KEY-FINDING.md",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "rtk proxy git rev-parse HEAD",
+      "exit_code": 0,
+      "output": "0b911a7b55db04503454b8a7c4151e87a714e0cc"
+    }
+  ],
+  "runtime_tests_by_reviewer": "NOT RUN",
+  "result": "No additional findings in bounded repair scope; not release acceptance."
+}
+

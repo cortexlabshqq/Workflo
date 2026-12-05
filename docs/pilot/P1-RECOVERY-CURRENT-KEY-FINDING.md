@@ -6,6 +6,14 @@ Assigned implementation owner: this owner-authorized Codex session.
 Disposition: **release blocking; repair and independent review required**.
 The push and draft PR are on hold. No whole-feature rejection is implied.
 
+Repair status: `0b911a7b55db04503454b8a7c4151e87a714e0cc` is locally verified.
+The required PostgreSQL job's shell steps passed in pinned local containers:
+**23 passed, 0 failures/errors/skips**. GPT-6 Luna completed a bounded read-only
+source/evidence review with **no additional findings**; it did not independently
+rerun pytest. This addresses the P1 repair/review work, not pilot acceptance.
+Hosted Actions and upload remain held, and the real-pilot gates remain incomplete.
+See [repair evidence](evidence/2026-12-05-recovery-current-key/REPORT.md).
+
 Recovery discards the registry returned by `trust.load()`. Its deny set contains
 original lease keys and the presence key, but misses a new runner key that is
 configured before presence refresh. Rotating A to B therefore permits B to act
