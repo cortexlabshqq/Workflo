@@ -1,0 +1,10 @@
+........................................................................ [ 34%]
+........................................................................ [ 69%]
+..............................................................           [100%]
+=============================== warnings summary ===============================
+app/db/models.py:88
+  /mnt/c/Users/21330/Documents/workflo/.worktrees/pilot-14day/apps/control-plane/app/db/models.py:88: PytestCollectionWarning: cannot collect test class 'TestRun' because it has a __init__ constructor (from: tests/test_durable_dispatch.py)
+    class TestRun(Base):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+206 passed, 1 warning in 144.93s (0:02:24)

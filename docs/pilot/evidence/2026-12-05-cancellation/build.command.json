@@ -1,0 +1,105 @@
+[
+  {
+    "command": [
+      "go",
+      "build",
+      "-mod=readonly",
+      "-trimpath",
+      "-buildvcs=false",
+      "-ldflags=-buildid=",
+      "-o",
+      "/mnt/c/Users/21330/Documents/workflo/.worktrees/pilot-artifacts-20261205/workflo-linux-amd64",
+      "./cmd/workflo"
+    ],
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "go",
+      "build",
+      "-mod=readonly",
+      "-trimpath",
+      "-buildvcs=false",
+      "-ldflags=-buildid=",
+      "-o",
+      "/mnt/c/Users/21330/Documents/workflo/.worktrees/pilot-artifacts-20261205/repeat-linux",
+      "./cmd/workflo"
+    ],
+    "exit_code": 0,
+    "result": "Linux binary byte-identical on repeat build"
+  },
+  {
+    "command": [
+      "/mnt/c/Users/21330/Documents/workflo/.worktrees/pilot-artifacts-20261205/workflo-linux-amd64",
+      "--version"
+    ],
+    "exit_code": 0,
+    "output": "workflo 0.0.0-dev (linux/amd64)\n"
+  },
+  {
+    "command": [
+      "/mnt/c/Users/21330/Documents/workflo/.worktrees/pilot-artifacts-20261205/workflo-linux-amd64",
+      "--help"
+    ],
+    "exit_code": 0,
+    "output": "workflo \u2014 native pilot client (development preview)\n\nUsage: workflo <command>\n\nCommands:\n  auth         Authenticate with the control plane (login, status, logout)\n  doctor       Report readiness; optionally check control-plane health\n  run          Submit a pinned GitHub commit or preview it with --dry-run\n  status       Read a run by ID\n  cancel       Request cancellation; cleanup must still be independently verified\n  evidence     Read metadata or download a verified evidence bundle\n  receipt      Download a published receipt by run ID\n  verify       Check a receipt signature and evidence offline\n  help         Show this help\n  --version    Show development version and build platform\n\nLive commands use the control plane saved by device login.\nAuthentication refresh credentials are stored only in the native OS vault.\nThis development client is not evidence of Firecracker/KVM isolation.\n"
+  },
+  {
+    "command": [
+      "/mnt/c/Users/21330/Documents/workflo/.worktrees/pilot-artifacts-20261205/workflo-linux-amd64",
+      "cancel",
+      "--help"
+    ],
+    "exit_code": 0,
+    "output": "Usage: workflo cancel <run-id> [--json]\n"
+  },
+  {
+    "command": [
+      "readelf",
+      "-l",
+      "/mnt/c/Users/21330/Documents/workflo/.worktrees/pilot-artifacts-20261205/workflo-linux-amd64"
+    ],
+    "exit_code": 0,
+    "result": "no ELF interpreter header"
+  },
+  {
+    "command": [
+      "go",
+      "build",
+      "-mod=readonly",
+      "-trimpath",
+      "-buildvcs=false",
+      "-ldflags=-buildid=",
+      "-o",
+      "/mnt/c/Users/21330/Documents/workflo/.worktrees/pilot-artifacts-20261205/workflo-darwin-arm64",
+      "./cmd/workflo"
+    ],
+    "GOOS": "darwin",
+    "GOARCH": "arm64",
+    "CGO_ENABLED": "0",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "go",
+      "build",
+      "-mod=readonly",
+      "-trimpath",
+      "-buildvcs=false",
+      "-ldflags=-buildid=",
+      "-o",
+      "/mnt/c/Users/21330/Documents/workflo/.worktrees/pilot-artifacts-20261205/workflo-windows-amd64.exe",
+      "./cmd/workflo"
+    ],
+    "GOOS": "windows",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "exit_code": 0,
+    "output": ""
+  }
+]

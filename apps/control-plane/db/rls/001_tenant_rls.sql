@@ -111,7 +111,8 @@ DO $$ DECLARE
 BEGIN
     FOREACH table_name IN ARRAY ARRAY[
         'm1_runs', 'm1_run_attempts', 'm1_dispatch_intents',
-        'm1_runner_presence', 'm1_runner_nonces', 'm1_runner_leases', 'm1_worker_progress'
+        'm1_runner_presence', 'm1_runner_nonces', 'm1_runner_leases', 'm1_worker_progress',
+        'm1_attempt_resolutions'
     ] LOOP
         EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', table_name);
         EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY', table_name);
