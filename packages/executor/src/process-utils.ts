@@ -1,14 +1,19 @@
 import type { SandboxRunner, SpawnHandle } from "@workflo/sandbox";
 
+function assertPid(pid: number): void {
+  if (!Number.isSafeInteger(pid) || pid <= 0) throw new Error("Invalid process ID");
+}
+
 /**
  * killTree — platform-aware process-tree kill.
  *   linux: kill the process group (children share pgid)
  *   win32: taskkill /T on the parent includes (non-detached) children
  *
- * Under the real sandbox (Linux + bwrap + pid ns + cgroup.kill), teardown is
- * airtight; killTree is the additional belt for the host runner.
+ * This is host-runner cleanup for development/tests, not production isolation
+ * or Firecracker/KVM teardown evidence.
  */
 export async function killTree(runner: SandboxRunner, pid: number): Promise<void> {
+  assertPid(pid);
   if (process.platform === "win32") {
     await runner.exec("taskkill", ["/PID", String(pid), "/T", "/F"]).catch(() => undefined);
     return;
@@ -26,23 +31,43 @@ export interface ProcEntry {
 /**
  * listProcesses — snapshot of (pid, ppid) on the host.
  *
- * Returns [] on win32 (taskkill /T already walks the tree) or when ps is
- * unavailable; callers then fall back to the registered-pid answer.
+ * Snapshot before signalling parents, including on Windows: taskkill cannot
+ * discover children once their parent exits. An unavailable snapshot must fail
+ * rather than allow verification to silently omit descendants.
  */
 export async function listProcesses(runner: SandboxRunner): Promise<ProcEntry[]> {
-  if (process.platform === "win32") return [];
+  if (process.platform === "win32") {
+    const res = await runner.exec("powershell.exe", [
+      "-NoProfile", "-NonInteractive", "-Command",
+      "Get-CimInstance Win32_Process -ErrorAction Stop | Select-Object ProcessId,ParentProcessId | ConvertTo-Json -Compress",
+    ]);
+    if (res.code !== 0) throw new Error("Windows process snapshot failed");
+    const decoded: unknown = JSON.parse(res.stdout);
+    const rows: unknown[] = Array.isArray(decoded) ? decoded : [decoded];
+    return rows.flatMap((row) => {
+      if (!row || typeof row !== "object") throw new Error("Invalid process snapshot");
+      const { ProcessId: pid, ParentProcessId: ppid } = row as Record<string, unknown>;
+      if (typeof pid !== "number" || typeof ppid !== "number" ||
+          !Number.isSafeInteger(pid) || !Number.isSafeInteger(ppid) || pid < 0 || ppid < 0) {
+        throw new Error("Invalid process snapshot");
+      }
+      return pid === 0 ? [] : [{ pid, ppid }];
+    });
+  }
   const res = await runner
     .exec("ps", ["-A", "-o", "pid=", "-o", "ppid="])
     .catch(() => ({ code: 1, stdout: "", stderr: "" }));
-  if (res.code !== 0) return [];
+  if (res.code !== 0) throw new Error("Process snapshot failed");
   const entries: ProcEntry[] = [];
   for (const line of res.stdout.split("\n")) {
+    if (!line.trim()) continue;
     const fields = line.trim().split(/\s+/);
-    if (fields.length < 2) continue;
     const pid = Number(fields[0]);
     const ppid = Number(fields[1]);
-    if (Number.isInteger(pid) && Number.isInteger(ppid) && pid > 0) {
+    if (fields.length === 2 && Number.isSafeInteger(pid) && Number.isSafeInteger(ppid) && pid > 0 && ppid >= 0) {
       entries.push({ pid, ppid });
+    } else {
+      throw new Error("Invalid process snapshot");
     }
   }
   return entries;
@@ -60,6 +85,7 @@ export async function collectDescendants(
   runner: SandboxRunner,
   roots: number[],
 ): Promise<number[]> {
+  roots.forEach(assertPid);
   const procs = await listProcesses(runner);
   if (procs.length === 0) return [];
 
@@ -87,6 +113,7 @@ export async function collectDescendants(
 
 /** Kill a single pid (no process-group semantics). */
 export async function killPid(runner: SandboxRunner, pid: number): Promise<void> {
+  assertPid(pid);
   if (process.platform === "win32") return killTree(runner, pid);
   await runner
     .exec("sh", ["-c", `kill -KILL ${pid} 2>/dev/null || true`])
@@ -95,14 +122,20 @@ export async function killPid(runner: SandboxRunner, pid: number): Promise<void>
 
 /** Whether a pid is still alive (platform-aware). */
 export async function pidAlive(runner: SandboxRunner, pid: number): Promise<boolean> {
+  assertPid(pid);
   if (process.platform === "win32") {
     const res = await runner
       .exec("tasklist", ["/FI", `PID eq ${pid}`, "/NH"])
       .catch(() => ({ code: 1, stdout: "", stderr: "" }));
+    if (res.code !== 0) throw new Error("Windows process probe failed");
     return res.stdout.includes(String(pid));
   }
   const res = await runner.exec("sh", ["-c", `kill -0 ${pid} 2>/dev/null && echo alive || echo dead`]);
-  return res.stdout.trim() === "alive";
+  const state = res.stdout.trim();
+  if (res.code !== 0 || (state !== "alive" && state !== "dead")) {
+    throw new Error("Process probe failed");
+  }
+  return state === "alive";
 }
 
 export type { SandboxRunner, SpawnHandle };

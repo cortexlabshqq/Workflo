@@ -2,12 +2,13 @@ import { createRequire } from "node:module";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 // Resolve the dependency of the package whose global setup started us, rather
 // than introducing a new root dependency or borrowing another worktree's code.
 const require = createRequire(path.resolve("package.json"));
 const { default: EmbeddedPostgres } = await import(
-  require.resolve("embedded-postgres")
+  pathToFileURL(require.resolve("embedded-postgres")).href
 );
 const [port, database, prefix] = process.argv.slice(2);
 const directory = await mkdtemp(path.join(tmpdir(), prefix));
