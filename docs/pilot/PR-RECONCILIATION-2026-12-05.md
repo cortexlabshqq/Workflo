@@ -59,6 +59,15 @@ minimatch refresh. No suppressions, ignore lists or softened thresholds are used
 Bare `tsc` can resolve the compatibility compiler in npm's bin layout; the
 dashboard `typecheck` script explicitly checks and invokes the native TS7 binary.
 
+Hosted Windows follow-up: the new job on `ed1c59e` failed before database suites
+ran. Bounded startup diagnostics in `8f248b9` established the exact cause:
+PostgreSQL rejects GitHub's administrator account when started directly. Use the
+already-pinned Windows package's `pg_ctl` to start the test server with its
+standard restricted token, and wait for verified CLI startup/shutdown. Do not
+change host users, grant privileges, disable PostgreSQL's safety check or skip
+database tests. The local evidence below remains bound to its recorded earlier
+source; this test-infrastructure follow-up requires fresh local/hosted checks.
+
 Overlapping PRs #3/#12 and #4/#11 are integrated with their original heads retained
 in merge ancestry, then checked together in a final reconciliation PR. The newer
 Lucide bot head requests 1.86.0; both package managers use that reviewed version.
