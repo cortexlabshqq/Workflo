@@ -68,6 +68,15 @@ change host users, grant privileges, disable PostgreSQL's safety check or skip
 database tests. The local evidence below remains bound to its recorded earlier
 source; this test-infrastructure follow-up requires fresh local/hosted checks.
 
+The restricted-token hosted run started the databases and passed the existing
+detached-daemon assertion. Its new snapshot-failure test failed with the scenario
+marker false. The marker was set only after auxiliary discovery, so an exception
+from that discovery could be misreported as the scenario never running.
+Set the marker at entry, before the auxiliary call. Keep the assertions requiring
+known roots to be dead, an error teardown event and `teardownVerified:false`.
+Add phase/report context to any precondition failure; do not relax an assertion,
+change a timeout, retry away a failure or skip the test.
+
 Overlapping PRs #3/#12 and #4/#11 are integrated with their original heads retained
 in merge ancestry, then checked together in a final reconciliation PR. The newer
 Lucide bot head requests 1.86.0; both package managers use that reviewed version.

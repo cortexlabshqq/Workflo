@@ -30,11 +30,13 @@ describe("adversarial execution paths", () => {
     });
     const exec = vi.spyOn(t.runner, "exec").mockImplementation(async (command, args, options) => {
       if (command === "ps" || (command === "powershell.exe" && args.some(arg => arg.includes("Win32_Process")))) {
+        // The scenario is entered even if this auxiliary discovery itself
+        // fails (for example, a cold Windows CIM query times out).
+        snapshotFailed = true;
         // Retain fixture-owned descendants solely for this test's emergency
         // cleanup. The pipeline receives an actual failed snapshot result.
         const direct = { exec: originalExec } as typeof t.runner;
         for (const pid of await collectDescendants(direct, roots)) cleanupPids.add(pid);
-        snapshotFailed = true;
         return { code: 1, stdout: "", stderr: "forced snapshot failure", signal: null };
       }
       return originalExec(command, args, options);
@@ -47,11 +49,14 @@ describe("adversarial execution paths", () => {
         sandboxMode: "unsandboxed-test-runner",
         health: { port: 49105, timeoutMs: 1500, intervalMs: 150 },
       });
-      expect(snapshotFailed).toBe(true);
+      const events = await ledger.getRunEvents(t.ctx, t.runId);
+      expect(snapshotFailed, JSON.stringify({
+        report,
+        phases: events.map(({ event_type, status, summary }) => ({ event_type, status, summary })),
+      })).toBe(true);
       expect(roots.length).toBeGreaterThan(0);
       for (const pid of roots) expect(await pidAlive(t.runner, pid)).toBe(false);
       expect(report.teardownVerified).toBe(false);
-      const events = await ledger.getRunEvents(t.ctx, t.runId);
       const teardown = events.at(-1)!;
       expect(teardown.event_type).toBe("TEARDOWN_VERIFIED");
       expect(teardown.status).toBe("error");
