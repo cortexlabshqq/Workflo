@@ -37,7 +37,7 @@ export async function probeHealth(opts: HealthOptions): Promise<HealthResult> {
     }
     const attemptStart = Date.now();
     let ok = false;
-    let detail = "";
+    let detail: string;
     try {
       const res = await fetchFn(opts.url, { signal: AbortSignal.timeout(4000) });
       ok = res.ok;

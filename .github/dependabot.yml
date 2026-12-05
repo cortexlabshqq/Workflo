@@ -15,6 +15,15 @@ updates:
     schedule:
       interval: weekly
     labels: [dependencies, javascript]
+    # Root ESLint consumes the TypeScript 6 JavaScript API. TypeScript 7 is a
+    # native compiler without that API; the dashboard installs it separately.
+    # A major migration needs coordinated compiler/API changes. Dependabot's
+    # recursive `pnpm update typescript@7` also assigns 7 to the unrelated
+    # @typescript/typescript6 alias. Keep compatible minor/patch updates active;
+    # both full dependency audits still fail CI on any known advisory.
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     # Keep a dependency's npm and pnpm updates in the same review.
     groups:
       same-dependency:
