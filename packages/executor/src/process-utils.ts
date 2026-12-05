@@ -130,7 +130,12 @@ export async function pidAlive(runner: SandboxRunner, pid: number): Promise<bool
     if (res.code !== 0) throw new Error("Windows process probe failed");
     return res.stdout.includes(String(pid));
   }
-  const res = await runner.exec("sh", ["-c", `kill -0 ${pid} 2>/dev/null && echo alive || echo dead`]);
+  // ESRCH confirms absence; EPERM and other probe errors are inconclusive.
+  const res = await runner.exec("node", ["-e", [
+    "try { process.kill(Number(process.argv[1]), 0); process.stdout.write('alive'); }",
+    "catch (error) { if (error.code === 'ESRCH') process.stdout.write('dead');",
+    "else { process.stderr.write('process probe failed'); process.exitCode = 1; } }",
+  ].join(" "), String(pid)]);
   const state = res.stdout.trim();
   if (res.code !== 0 || (state !== "alive" && state !== "dead")) {
     throw new Error("Process probe failed");

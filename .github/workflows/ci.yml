@@ -101,6 +101,9 @@ jobs:
       - name: Verify Vitest failure propagation and database cleanup
         run: node tests/verification/ci-09/regression.mjs
 
+      - name: Audit production and development dependencies
+        run: pnpm audit --audit-level=low
+
       - name: Type check
         run: pnpm check
 
@@ -193,6 +196,11 @@ jobs:
         if: matrix.app == 'apps/dashboard'
         working-directory: apps/dashboard
         run: npm run typecheck
+
+      - name: Audit standalone dashboard dependencies
+        if: matrix.app == 'apps/dashboard'
+        working-directory: apps/dashboard
+        run: npm audit --audit-level=low
 
       - name: Build
         working-directory: ${{ matrix.app }}

@@ -45,6 +45,20 @@ exposed stale compiler alias metadata left by the lockfile merge; regenerate the
 API entry without installed-module metadata, and require the intended API and
 native compiler identities in both pnpm and npm CI paths.
 
+Independent review of `135277f` found two additional P2 issues: Linux's shell
+`kill -0` conflated EPERM with absence, and snapshot failure prevented cleanup
+of known roots. Extend the allowlist to `packages/executor/src/lifecycle.ts` and
+`packages/executor/tests/adversarial.test.ts` for those fixes. Use an errno-aware
+Node probe (only ESRCH proves absence); always attempt known-root cleanup and
+record unsuccessful verification when discovery or probing fails. Preserve the
+real detached-daemon test and add a real pipeline snapshot-failure regression.
+
+Audit both dependency trees in CI, including development dependencies and low
+severity advisories. The standalone npm tree also required a compatible
+minimatch refresh. No suppressions, ignore lists or softened thresholds are used.
+Bare `tsc` can resolve the compatibility compiler in npm's bin layout; the
+dashboard `typecheck` script explicitly checks and invokes the native TS7 binary.
+
 Overlapping PRs #3/#12 and #4/#11 are integrated with their original heads retained
 in merge ancestry, then checked together in a final reconciliation PR. The newer
 Lucide bot head requests 1.86.0; both package managers use that reviewed version.
