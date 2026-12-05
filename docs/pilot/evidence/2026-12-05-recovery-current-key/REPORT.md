@@ -56,6 +56,8 @@ Result: **23 passed, 0 failures, 0 errors, 0 skipped**, pytest exit 0 and the
 zero-skip guard exit 0. `postgres-m1.xml`, `job-result.json`, exact Docker/job
 commands and bounded step transcripts retain the evidence. Python reported
 3.11.18 and the server reported PostgreSQL 16.16. The local psql client was 15.20.
+Text transcripts normalize line endings and trailing terminal whitespace for
+Git review; exit statuses and the JUnit results are preserved.
 
 This is **LOCAL_CONTAINER_JOB_STEPS**, not hosted GitHub Actions. The checkout
 and Python setup actions were represented by the exact tracked source archive
