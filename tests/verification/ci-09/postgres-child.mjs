@@ -12,6 +12,7 @@ const { default: EmbeddedPostgres } = await import(
 );
 const [port, database, prefix] = process.argv.slice(2);
 const directory = await mkdtemp(path.join(tmpdir(), prefix));
+let diagnostic = "";
 const embedded = new EmbeddedPostgres({
   databaseDir: directory,
   port: Number(port),
@@ -19,7 +20,9 @@ const embedded = new EmbeddedPostgres({
   password: "postgres",
   persistent: false,
   initdbFlags: ["--encoding=UTF-8", "--locale=C"],
-  onLog: () => undefined,
+  onLog: message => {
+    diagnostic = (diagnostic + String(message)).slice(-8192);
+  },
   onError: error => process.stderr.write(String(error) + "\n"),
 });
 
@@ -38,7 +41,7 @@ function stop() {
 }
 function report(error) {
   if (process.connected)
-    process.send({ type: "error", message: String(error) });
+    process.send({ type: "error", message: `${String(error)}\n${diagnostic}` });
   process.exitCode = 1;
 }
 async function shutdown() {
