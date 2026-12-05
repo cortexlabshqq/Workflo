@@ -271,20 +271,34 @@ export async function runExecutionPipeline(opts: PipelineOptions): Promise<Pipel
   // tree can no longer be discovered. Capturing first is what makes the
   // "no surviving processes" claim true for daemons too.
   const registered = scope.list();
-  const descendants = await collectDescendants(runner, registered);
+  let descendants: number[] = [];
+  let processVerificationFailed = false;
+  try {
+    descendants = await collectDescendants(runner, registered);
+  } catch {
+    // Missing discovery evidence prevents a success claim, but must not prevent
+    // best-effort cleanup of the roots we already own.
+    processVerificationFailed = true;
+  }
+
+  const terminateRoots = async () => {
+    for (const pid of registered) {
+      await killTree(runner, pid).catch(() => { processVerificationFailed = true; });
+    }
+  };
+  // Windows needs the parent alive for taskkill /T to discover its children.
+  if (process.platform === "win32") await terminateRoots();
 
   scope.killAll("SIGTERM");
   await scope.waitAll(3000);
   // Tree-kill EVERY registered pid: on Windows, killing a shell wrapper does
   // not kill its node children; taskkill /T does. This also catches daemons
   // that stayed in the parent's process group.
-  for (const pid of registered) {
-    await killTree(runner, pid);
-  }
+  if (process.platform !== "win32") await terminateRoots();
   // Detached descendants are not in the parent's process group; kill them
   // explicitly by pid.
   for (const pid of descendants) {
-    await killPid(runner, pid);
+    await killPid(runner, pid).catch(() => { processVerificationFailed = true; });
   }
   await scope.waitAll(2000);
 
@@ -299,15 +313,19 @@ export async function runExecutionPipeline(opts: PipelineOptions): Promise<Pipel
 
   const trackedPids = [...registered, ...descendants];
   const deadChecks = await Promise.all(
-    trackedPids.map(async (pid) => !(await pidAlive(runner, pid))),
+    trackedPids.map(async (pid) => {
+      try { return !(await pidAlive(runner, pid)); }
+      catch { return false; }
+    }),
   );
-  const teardownVerified = deadChecks.every(Boolean);
+  const processesGone = !processVerificationFailed && deadChecks.every(Boolean);
+  const teardownVerified = processesGone;
   await event({
     kind: "TEARDOWN_VERIFIED", role: "EXECUTOR",
     status: teardownVerified ? "success" : "error",
     summary: teardownVerified ? "teardown verified: no surviving processes; workspace cleaned" : "teardown incomplete",
     payload: {
-      processesGone: deadChecks.every(Boolean),
+      processesGone,
       workspaceRemoved: await runner.exists(repo.workspacePath).then((e) => !e).catch(() => true),
       sandboxMode: opts.sandboxMode,
     },

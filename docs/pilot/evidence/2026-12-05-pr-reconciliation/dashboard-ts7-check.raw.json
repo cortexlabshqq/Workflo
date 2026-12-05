@@ -1,0 +1,4 @@
+{
+  "captured_output_sha256": "3b24ea9e1a89523adfd64c2f0567f1f0598c4609b1db4c519c7199e6d58a4ea9",
+  "output": "\n> workflo-dashboard@0.1.0 typecheck\n> node scripts/check-typescript-toolchain.mjs --noEmit\n\nTooling API 6.0.2; Version 7.0.2\n[rtk] /!\\ No hook installed \u2014 run `rtk init -g` for automatic token savings\n"
+}

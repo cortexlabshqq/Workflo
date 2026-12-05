@@ -9,22 +9,17 @@ updates:
     labels: [dependencies, github-actions]
 
   - package-ecosystem: npm
-    directory: /
+    directories:
+      - /
+      - /apps/dashboard
     schedule:
       interval: weekly
     labels: [dependencies, javascript]
-
-  - package-ecosystem: npm
-    directory: /apps/dashboard
-    schedule:
-      interval: weekly
-    labels: [dependencies, javascript]
-
-  - package-ecosystem: npm
-    directory: /website
-    schedule:
-      interval: weekly
-    labels: [dependencies, javascript]
+    # Keep a dependency's npm and pnpm updates in the same review.
+    groups:
+      same-dependency:
+        group-by: dependency-name
+        patterns: ["*"]
 
   - package-ecosystem: pip
     directory: /worker

@@ -1,0 +1,2312 @@
+[
+  {
+    "number": 2,
+    "reviewed_head": "e32a37f3897d153d589ba714e726eb72da77695d",
+    "disposition": {
+      "kind": "merged",
+      "merge_sha": "b73abba9ea35162cf654049a9a85ddb513487ab4",
+      "reason": "Reviewed autoprefixer patch and synchronized dashboard npm and pnpm lockfiles. Frozen install, workspace typecheck and all hosted checks pass. Scoped dependency-only integration."
+    },
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:48:24Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500782682/job/145614083639",
+        "name": "validate",
+        "startedAt": "2026-12-05T08:46:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:47:26Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500782614/job/145614155562",
+        "name": "backend",
+        "startedAt": "2026-12-05T08:46:29Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:56Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500782605/job/145614083340",
+        "name": "build",
+        "startedAt": "2026-12-05T08:46:21Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:27Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500782610/job/145614083055",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T08:46:17Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:52Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500782676/job/145614083649",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T08:46:26Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:55:51Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500782620/job/145614399466",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T08:47:22Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:50Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500782614/job/145614155575",
+        "name": "contracts",
+        "startedAt": "2026-12-05T08:46:34Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:40Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500782676/job/145614083503",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T08:46:14Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:48:39Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500782614/job/145614155627",
+        "name": "workspace",
+        "startedAt": "2026-12-05T08:46:39Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:57Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500782614/job/145614155693",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T08:46:42Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:47:37Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500782614/job/145614155660",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T08:46:43Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:47:09Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500782614/job/145614155356",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T08:46:29Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:51:37Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500782614/job/145614474433",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T08:47:38Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "reviewed_head": "27f935fb9288a8e60a6615b0b5456e352c4222a8",
+    "disposition": {
+      "kind": "integrated_in_reconciliation_ancestry",
+      "merge_sha": null
+    },
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:05:50Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502281896/job/145618759847",
+        "name": "validate",
+        "startedAt": "2026-12-05T09:03:59Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:04:57Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502281926/job/145618760383",
+        "name": "backend",
+        "startedAt": "2026-12-05T09:03:58Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:04:13Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502277194/job/145618744463",
+        "name": "test",
+        "startedAt": "2026-12-05T09:03:55Z",
+        "status": "COMPLETED",
+        "workflowName": "CLI Agent CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:05:02Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502277226/job/145618744603",
+        "name": "test",
+        "startedAt": "2026-12-05T09:03:55Z",
+        "status": "COMPLETED",
+        "workflowName": "Control Plane CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:04:39Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502281924/job/145618759941",
+        "name": "build",
+        "startedAt": "2026-12-05T09:03:59Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:04:38Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502277279/job/145618744685",
+        "name": "build",
+        "startedAt": "2026-12-05T09:03:55Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:04:11Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502281840/job/145618759618",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T09:03:59Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:04:34Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502277203/job/145618744441",
+        "name": "test",
+        "startedAt": "2026-12-05T09:03:55Z",
+        "status": "COMPLETED",
+        "workflowName": "Worker Engine CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:04:30Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502281820/job/145618759580",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T09:03:59Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:12:42Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502281834/job/145618759977",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T09:03:59Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:04:34Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502277203/job/145618933075",
+        "name": "docker",
+        "startedAt": "2026-12-05T09:04:34Z",
+        "status": "COMPLETED",
+        "workflowName": "Worker Engine CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:04:20Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502281926/job/145618760201",
+        "name": "contracts",
+        "startedAt": "2026-12-05T09:03:59Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:05:06Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502277226/job/145618744415",
+        "name": "postgres-m1",
+        "startedAt": "2026-12-05T09:03:55Z",
+        "status": "COMPLETED",
+        "workflowName": "Control Plane CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:04:19Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502281820/job/145618759912",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T09:03:58Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:06:36Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502281926/job/145618760433",
+        "name": "workspace",
+        "startedAt": "2026-12-05T09:04:13Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:04:30Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502281926/job/145618760569",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T09:04:14Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:04:46Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502281926/job/145618760412",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T09:03:59Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:05:03Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502281926/job/145618760597",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T09:04:20Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:09:18Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502281926/job/145619066691",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T09:05:05Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "reviewed_head": "f53fbb6e76dcee1b1052f988db887afcd2fa84f0",
+    "disposition": {
+      "kind": "integrated_in_reconciliation_ancestry",
+      "merge_sha": null
+    },
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:04:43Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502159903/job/145618380516",
+        "name": "validate",
+        "startedAt": "2026-12-05T09:02:37Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:03:26Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502159909/job/145618381287",
+        "name": "backend",
+        "startedAt": "2026-12-05T09:02:37Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:03:17Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502159874/job/145618380412",
+        "name": "build",
+        "startedAt": "2026-12-05T09:02:37Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:03:12Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502156096/job/145618368657",
+        "name": "build",
+        "startedAt": "2026-12-05T09:02:34Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:02:51Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502159867/job/145618380297",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T09:02:37Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:03:04Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502159926/job/145618381239",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T09:02:37Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:12:02Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502159829/job/145618689078",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T09:03:43Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:02:52Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502159909/job/145618381280",
+        "name": "contracts",
+        "startedAt": "2026-12-05T09:02:37Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:03:01Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502159926/job/145618380990",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T09:02:37Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:05:15Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502159909/job/145618381213",
+        "name": "workspace",
+        "startedAt": "2026-12-05T09:02:37Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:02:52Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502159909/job/145618381273",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T09:02:37Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:03:40Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502159909/job/145618381446",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T09:02:37Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:03:24Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502159909/job/145618381383",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T09:02:37Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:07:35Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502159909/job/145618685244",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T09:03:42Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "reviewed_head": "59170bd1e133f1816958a6c2cf055f13df7bf453",
+    "disposition": {
+      "kind": "merged",
+      "merge_sha": "700d46486b21efbe2761a6d28c4a7fc597f5fe36",
+      "reason": "Reviewed Recharts 3.11.3 patch and coordinated dashboard npm/pnpm state. Frozen install and all hosted PR checks passed. No contract, trust or execution-boundary changes."
+    },
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:47:42Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743796/job/145613963676",
+        "name": "validate",
+        "startedAt": "2026-12-05T08:45:47Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:33Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743688/job/145613963280",
+        "name": "backend",
+        "startedAt": "2026-12-05T08:45:43Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:38Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743806/job/145613963533",
+        "name": "build",
+        "startedAt": "2026-12-05T08:46:02Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:19Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500739045/job/145613949694",
+        "name": "build",
+        "startedAt": "2026-12-05T08:45:40Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:45:55Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743798/job/145613963355",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T08:45:44Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:07Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743718/job/145613963271",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T08:45:43Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:53:53Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743714/job/145613963736",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T08:45:56Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:00Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743688/job/145613963528",
+        "name": "contracts",
+        "startedAt": "2026-12-05T08:45:44Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:13Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743718/job/145613963114",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T08:45:43Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:48:31Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743688/job/145613963578",
+        "name": "workspace",
+        "startedAt": "2026-12-05T08:46:09Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:27Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743688/job/145613963587",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T08:46:09Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:41Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743688/job/145613963460",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T08:45:43Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:26Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743688/job/145613963590",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T08:45:43Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:50:40Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743688/job/145614228218",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T08:46:51Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "reviewed_head": "db2049e31f52f953bf042305c9913320bc15db7d",
+    "disposition": {
+      "kind": "merged",
+      "merge_sha": "6f55aadd9ca79a745d0b310021580ad04e1ca582",
+      "reason": "Verified actions/checkout v7.0.1 resolves to the exact proposed full commit SHA. The single-file diff updates only the existing demo checkout action and does not alter permissions, inputs, or execution mode."
+    },
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:16:35Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482248621/job/145555661982",
+        "name": "validate",
+        "startedAt": "2026-12-05T05:14:23Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:18:06Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482248620/job/145555662522",
+        "name": "backend",
+        "startedAt": "2026-12-05T05:17:07Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:10:18Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482248817/job/145555663249",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T05:10:04Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:19:33Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482248659/job/145555662283",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T05:19:05Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:19:50Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482248696/job/145555662798",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T05:11:22Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:10:42Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482248620/job/145555662506",
+        "name": "contracts",
+        "startedAt": "2026-12-05T05:10:26Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:20:25Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482248659/job/145555662482",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T05:19:58Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:23:29Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482248620/job/145555662618",
+        "name": "workspace",
+        "startedAt": "2026-12-05T05:20:54Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:10:01Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482248620/job/145555662487",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T05:09:41Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:20:43Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482248620/job/145555662548",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T05:19:47Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:09:02Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482248620/job/145555662238",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T05:08:27Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:27:57Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482248620/job/145559159147",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T05:24:13Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "reviewed_head": "16f0552744c2c548859d154353eeaffa8b1fa060",
+    "disposition": {
+      "kind": "merged",
+      "merge_sha": "4f3a7964fa54be5e0bd7614c25be1772cf6ca286",
+      "reason": "Verified actions/setup-node v7.2.0 against its official full-SHA release tag. The three workflow diffs change only existing Action references and version comments, preserving Node versions, permissions, inputs, package-manager setup and mandatory checks. All CI and the package install matrix pass."
+    },
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:11:29Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252349/job/145555674223",
+        "name": "validate",
+        "startedAt": "2026-12-05T05:09:32Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:24:12Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252558/job/145555675174",
+        "name": "backend",
+        "startedAt": "2026-12-05T05:23:11Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:16:40Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252398/job/145555674569",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T05:16:30Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:12:13Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252392/job/145555674511",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T05:11:44Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:28:08Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252377/job/145555674524",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T05:19:44Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:15:18Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252370/job/145555674605",
+        "name": "build-and-smoke",
+        "startedAt": "2026-12-05T05:14:52Z",
+        "status": "COMPLETED",
+        "workflowName": "npm package"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:10:57Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252558/job/145555674877",
+        "name": "contracts",
+        "startedAt": "2026-12-05T05:10:43Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:11:42Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252392/job/145555674343",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T05:11:17Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:26:17Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252370/job/145557656636",
+        "name": "install-matrix (ubuntu-latest, 18)",
+        "startedAt": "2026-12-05T05:25:50Z",
+        "status": "COMPLETED",
+        "workflowName": "npm package"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:25:49Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252370/job/145557656582",
+        "name": "install-matrix (ubuntu-latest, 20)",
+        "startedAt": "2026-12-05T05:25:23Z",
+        "status": "COMPLETED",
+        "workflowName": "npm package"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:24:58Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252370/job/145557656521",
+        "name": "install-matrix (ubuntu-latest, 22)",
+        "startedAt": "2026-12-05T05:24:36Z",
+        "status": "COMPLETED",
+        "workflowName": "npm package"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:17:06Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252370/job/145557656513",
+        "name": "install-matrix (windows-latest, 18)",
+        "startedAt": "2026-12-05T05:16:17Z",
+        "status": "COMPLETED",
+        "workflowName": "npm package"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:17:19Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252370/job/145557656584",
+        "name": "install-matrix (windows-latest, 20)",
+        "startedAt": "2026-12-05T05:16:27Z",
+        "status": "COMPLETED",
+        "workflowName": "npm package"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:16:29Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252370/job/145557656549",
+        "name": "install-matrix (windows-latest, 22)",
+        "startedAt": "2026-12-05T05:15:45Z",
+        "status": "COMPLETED",
+        "workflowName": "npm package"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:16:16Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252370/job/145557656547",
+        "name": "install-matrix (macos-latest, 18)",
+        "startedAt": "2026-12-05T05:15:53Z",
+        "status": "COMPLETED",
+        "workflowName": "npm package"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:21:25Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252370/job/145557656555",
+        "name": "install-matrix (macos-latest, 20)",
+        "startedAt": "2026-12-05T05:21:02Z",
+        "status": "COMPLETED",
+        "workflowName": "npm package"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:20:53Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252370/job/145557656563",
+        "name": "install-matrix (macos-latest, 22)",
+        "startedAt": "2026-12-05T05:20:37Z",
+        "status": "COMPLETED",
+        "workflowName": "npm package"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:26:17Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252370/job/145560725400",
+        "name": "publish",
+        "startedAt": "2026-12-05T05:26:18Z",
+        "status": "COMPLETED",
+        "workflowName": "npm package"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:18:33Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252558/job/145555675087",
+        "name": "workspace",
+        "startedAt": "2026-12-05T05:16:03Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:16:21Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252558/job/145555675122",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T05:16:03Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:23:13Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252558/job/145555675160",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T05:22:00Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:22:03Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252558/job/145555675138",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T05:21:22Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:29:20Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482252558/job/145560133665",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T05:25:00Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "reviewed_head": "0fe99daf51a95faafd22391aaaf1d882dea41347",
+    "disposition": {
+      "kind": "merged",
+      "merge_sha": "7ef815c14b7b3fca2ce03cf15530ec3502c633fa",
+      "reason": "Verified the docker/build-push-action v7.4.0 full commit against the maintainer release. The diff only aligns existing CD action references with the version already used elsewhere in the repo, preserving permissions, contexts and registry destinations. Current CI is green."
+    },
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:15:51Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260375/job/145555701305",
+        "name": "validate",
+        "startedAt": "2026-12-05T05:13:46Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:24:35Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260495/job/145555702151",
+        "name": "backend",
+        "startedAt": "2026-12-05T05:23:31Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:11:21Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260407/job/145555701725",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T05:11:09Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:09:35Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260463/job/145555701950",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T05:09:05Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:25:33Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260446/job/145555701862",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T05:17:21Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:18:22Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260495/job/145555702138",
+        "name": "contracts",
+        "startedAt": "2026-12-05T05:18:07Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:09:04Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260463/job/145555701775",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T05:08:37Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:16:54Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260495/job/145555702104",
+        "name": "workspace",
+        "startedAt": "2026-12-05T05:14:34Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:11:44Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260495/job/145555701934",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T05:11:30Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:16:25Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260495/job/145555702145",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T05:15:20Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:21:01Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260495/job/145555702092",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T05:20:18Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:29:16Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260495/job/145560239715",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T05:25:06Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "reviewed_head": "c55f82b04c40424ff9e4b025602003fc51f36adc",
+    "disposition": {
+      "kind": "merged",
+      "merge_sha": "dc5c70a237384488e7eaf2d931ea913f969adeee",
+      "reason": "Verified actions/setup-go v7.1.0 against its official full-SHA release tag. The single reference change preserves go.mod toolchain selection, cache configuration and verification steps; native CLI and repository CI passed."
+    },
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:21:48Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482269330/job/145555729037",
+        "name": "validate",
+        "startedAt": "2026-12-05T05:19:44Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:23:35Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482269439/job/145555729586",
+        "name": "backend",
+        "startedAt": "2026-12-05T05:22:37Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:19:43Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482269350/job/145555728900",
+        "name": "test",
+        "startedAt": "2026-12-05T05:17:18Z",
+        "status": "COMPLETED",
+        "workflowName": "Native CLI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:13:45Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482269318/job/145555728824",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T05:13:34Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:17:21Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482269313/job/145555728973",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T05:16:56Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:16:28Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482269384/job/145555729360",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T05:08:31Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:25:43Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482269439/job/145555729679",
+        "name": "contracts",
+        "startedAt": "2026-12-05T05:25:26Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:17:11Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482269313/job/145555728729",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T05:16:42Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:19:46Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482269439/job/145555729407",
+        "name": "workspace",
+        "startedAt": "2026-12-05T05:17:25Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:23:53Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482269439/job/145555729684",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T05:23:36Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:19:42Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482269439/job/145555729591",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T05:18:40Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:23:50Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482269439/job/145555729666",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T05:23:15Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:30:04Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482269439/job/145560032007",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T05:25:58Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "reviewed_head": "f137aca5a0c9b45d3b243c3e2df7b12e563bb81d",
+    "disposition": {
+      "kind": "merged",
+      "merge_sha": "9aaba35a839dc6ec31877b78faab2c65ca6bf333",
+      "reason": "Reviewed the package manifest and complete lockfile diff: Turbo and its platform binaries move together to 2.11.13, with integrity pins retained and only peer-resolution normalization beyond that update. Read the installed Turbo documentation. Existing commands/configuration remain unchanged and all repository checks pass."
+    },
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:12:05Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482303620/job/145555838035",
+        "name": "validate",
+        "startedAt": "2026-12-05T05:10:14Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:23:15Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482303555/job/145555838019",
+        "name": "backend",
+        "startedAt": "2026-12-05T05:22:21Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:20:01Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482303626/job/145555837756",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T05:19:52Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:17:24Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482303605/job/145555837919",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T05:16:53Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:25:42Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482303630/job/145555838297",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T05:17:17Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:17:29Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482303555/job/145555837985",
+        "name": "contracts",
+        "startedAt": "2026-12-05T05:17:12Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:17:29Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482303605/job/145555838057",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T05:17:00Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:20:06Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482303555/job/145555837991",
+        "name": "workspace",
+        "startedAt": "2026-12-05T05:17:30Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:21:24Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482303555/job/145555838040",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T05:21:13Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:13:33Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482303555/job/145555837934",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T05:12:39Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:13:04Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482303555/job/145555837787",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T05:12:24Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:27:54Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482303555/job/145559863854",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T05:24:26Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "reviewed_head": "3c7e04193b8dfd2c7a67f2feb0c907770b071764",
+    "disposition": {
+      "kind": "integrated_in_reconciliation_ancestry",
+      "merge_sha": null
+    },
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:06:56Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502401965/job/145619123792",
+        "name": "validate",
+        "startedAt": "2026-12-05T09:05:17Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:06:01Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502402022/job/145619124619",
+        "name": "backend",
+        "startedAt": "2026-12-05T09:05:17Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:05:59Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502401960/job/145619123867",
+        "name": "build",
+        "startedAt": "2026-12-05T09:05:17Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:05:57Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502396636/job/145619108590",
+        "name": "build",
+        "startedAt": "2026-12-05T09:05:14Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:05:28Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502401946/job/145619123741",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T09:05:17Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:05:55Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502401953/job/145619123988",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T09:05:17Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:13:43Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502401973/job/145619124110",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T09:05:17Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:05:32Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502402022/job/145619124419",
+        "name": "contracts",
+        "startedAt": "2026-12-05T09:05:17Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:05:43Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502401953/job/145619123810",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T09:05:17Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:07:50Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502402022/job/145619124554",
+        "name": "workspace",
+        "startedAt": "2026-12-05T09:05:17Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:05:32Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502402022/job/145619124587",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T09:05:17Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:06:24Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502402022/job/145619124611",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T09:05:17Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:05:51Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502402022/job/145619124534",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T09:05:17Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:09:39Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502402022/job/145619436096",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T09:06:26Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "reviewed_head": "b4b224b8373e2f1e61744027f98984697ea3864e",
+    "disposition": {
+      "kind": "integrated_in_reconciliation_ancestry",
+      "merge_sha": null
+    },
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:09:58Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502634971/job/145619856180",
+        "name": "validate",
+        "startedAt": "2026-12-05T09:07:58Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:08:51Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502634950/job/145619856279",
+        "name": "backend",
+        "startedAt": "2026-12-05T09:07:58Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:08:37Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502634989/job/145619856230",
+        "name": "build",
+        "startedAt": "2026-12-05T09:07:58Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:08:37Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502629949/job/145619840694",
+        "name": "build",
+        "startedAt": "2026-12-05T09:07:55Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:08:08Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502634953/job/145619856243",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T09:07:58Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:08:23Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502634963/job/145619856119",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T09:07:58Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:16:41Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502635001/job/145619856396",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T09:07:58Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:08:25Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502634950/job/145619856571",
+        "name": "contracts",
+        "startedAt": "2026-12-05T09:08:09Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:08:26Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502634963/job/145619856377",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T09:07:58Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:10:23Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502634950/job/145619856526",
+        "name": "workspace",
+        "startedAt": "2026-12-05T09:07:58Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:08:14Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502634950/job/145619856431",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T09:07:58Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:09:05Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502634950/job/145619856448",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T09:07:58Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:08:38Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502634950/job/145619856519",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T09:07:58Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:13:12Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47502634950/job/145620164379",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T09:09:07Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "reviewed_head": "8dd037f757242e5245023aefd033e3aeba0986ce",
+    "disposition": {
+      "kind": "merged",
+      "merge_sha": "d6e4dc9bfb32622279c8e6f51a4afcd4b11bcde5",
+      "reason": "Reviewed Zod 4 migration, explicit record key schemas, object introspection and legacy GUID preservation. Added a regression that failed on the original upgrade and passes after repair; 68 contract tests, 11 ingestor tests and sandbox unit tests pass locally. Workspace typecheck and lint pass; full hosted Linux workspace, schema, security, PostgreSQL and build gates pass. Local Windows full workspace attempt was not counted as passing because the existing embedded-PostgreSQL helper imports a Windows path as an ESM URL. No wire trust relaxation or production microVM claim."
+    },
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:58:24Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501607064/job/145616673229",
+        "name": "validate",
+        "startedAt": "2026-12-05T08:56:31Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:57:12Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501606978/job/145616672925",
+        "name": "backend",
+        "startedAt": "2026-12-05T08:56:10Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:56:30Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501603250/job/145616660803",
+        "name": "test",
+        "startedAt": "2026-12-05T08:56:07Z",
+        "status": "COMPLETED",
+        "workflowName": "CLI Agent CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:57:22Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501603269/job/145616661463",
+        "name": "test",
+        "startedAt": "2026-12-05T08:56:07Z",
+        "status": "COMPLETED",
+        "workflowName": "Control Plane CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:56:44Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501603228/job/145616660791",
+        "name": "build",
+        "startedAt": "2026-12-05T08:56:07Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:56:21Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501606981/job/145616672660",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T08:56:10Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:56:53Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501603227/job/145616660786",
+        "name": "test",
+        "startedAt": "2026-12-05T08:56:07Z",
+        "status": "COMPLETED",
+        "workflowName": "Worker Engine CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:56:34Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501607006/job/145616672843",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T08:56:10Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:05:12Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501607088/job/145616673545",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T08:56:36Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:56:53Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501603227/job/145616866267",
+        "name": "docker",
+        "startedAt": "2026-12-05T08:56:53Z",
+        "status": "COMPLETED",
+        "workflowName": "Worker Engine CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:56:55Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501606978/job/145616673343",
+        "name": "contracts",
+        "startedAt": "2026-12-05T08:56:37Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:57:19Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501603269/job/145616661257",
+        "name": "postgres-m1",
+        "startedAt": "2026-12-05T08:56:07Z",
+        "status": "COMPLETED",
+        "workflowName": "Control Plane CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:56:35Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501607006/job/145616673042",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T08:56:10Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:59:08Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501606978/job/145616673384",
+        "name": "workspace",
+        "startedAt": "2026-12-05T08:56:39Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:56:36Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501606978/job/145616673310",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T08:56:22Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:57:22Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501606978/job/145616673392",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T08:56:36Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:56:51Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501606978/job/145616673191",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T08:56:10Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T09:02:12Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47501606978/job/145616986357",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T08:58:34Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "reviewed_head": "c49141fec409b1d29b68a134bde80d31a32b8d72",
+    "disposition": {
+      "kind": "merged",
+      "merge_sha": "4b54a78fc394d335ab1c195be4fe009a2951fca5",
+      "reason": "Reviewed all four files: development-only Node types are aligned, with matching pnpm importer and transitive type snapshots. No runtime source or production dependency behavior changes. Workspace typecheck/tests and both application builds pass at the reviewed head."
+    },
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:27:02Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507581/job/145556490296",
+        "name": "validate",
+        "startedAt": "2026-12-05T05:25:00Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:21:46Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507648/job/145556491102",
+        "name": "backend",
+        "startedAt": "2026-12-05T05:20:44Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:24:08Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507611/job/145556490651",
+        "name": "build",
+        "startedAt": "2026-12-05T05:23:33Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:21:07Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482500103/job/145556466278",
+        "name": "build",
+        "startedAt": "2026-12-05T05:20:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:14:51Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507549/job/145556490226",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T05:14:37Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:22:36Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507580/job/145556490837",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T05:22:04Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:31:11Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507503/job/145556490245",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T05:22:14Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:14:05Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507648/job/145556490970",
+        "name": "contracts",
+        "startedAt": "2026-12-05T05:13:52Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:20:36Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507580/job/145556490587",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T05:20:03Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:28:07Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507648/job/145556491140",
+        "name": "workspace",
+        "startedAt": "2026-12-05T05:25:35Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:25:56Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507648/job/145556491141",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T05:25:43Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:25:59Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507648/job/145556491122",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T05:24:50Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:26:21Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507648/job/145556491225",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T05:25:44Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:30:37Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507648/job/145560739839",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T05:26:23Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "reviewed_head": "c5099f27031485cf8beb05f8d08788198de2d6f4",
+    "disposition": {
+      "kind": "merged",
+      "merge_sha": "b3c8a0f290bffa92f3cbb2966ea4bd117732102d",
+      "reason": "Owner-authorized code integration after all hosted gates passed, including PostgreSQL with zero-skip enforcement, native CLI, schema parity, security scan, workspace, Windows/Linux compatibility, builds and the Linux development-isolation/evidence gate. The P1 recovery key repair has a separate bounded GPT-6 Luna source/evidence review. Real KVM, live observer, production signer and separate-machine pilot acceptance remain incomplete; this merge is not release or security certification."
+    },
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:41:36Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233566/job/145612380899",
+        "name": "validate",
+        "startedAt": "2026-12-05T08:39:37Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:41:48Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233541/job/145612381309",
+        "name": "backend",
+        "startedAt": "2026-12-05T08:40:43Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:39:53Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233601/job/145612380884",
+        "name": "test",
+        "startedAt": "2026-12-05T08:39:37Z",
+        "status": "COMPLETED",
+        "workflowName": "CLI Agent CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:40:42Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233581/job/145612381168",
+        "name": "test",
+        "startedAt": "2026-12-05T08:39:38Z",
+        "status": "COMPLETED",
+        "workflowName": "Control Plane CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:40:07Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500224746/job/145612353055",
+        "name": "build",
+        "startedAt": "2026-12-05T08:39:31Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:43:01Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233684/job/145612381460",
+        "name": "test",
+        "startedAt": "2026-12-05T08:40:57Z",
+        "status": "COMPLETED",
+        "workflowName": "Native CLI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:39:49Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233627/job/145612380919",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T08:39:37Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:40:48Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233594/job/145612380953",
+        "name": "test",
+        "startedAt": "2026-12-05T08:40:06Z",
+        "status": "COMPLETED",
+        "workflowName": "Worker Engine CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:40:37Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233640/job/145612381141",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T08:40:08Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:48:15Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233611/job/145612381270",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T08:39:51Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:41:04Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233556/job/145612381215",
+        "name": "test (ubuntu-latest, 3.11)",
+        "startedAt": "2026-12-05T08:40:30Z",
+        "status": "COMPLETED",
+        "workflowName": "workflo CLI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:41:14Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233556/job/145612381242",
+        "name": "test (ubuntu-latest, 3.12)",
+        "startedAt": "2026-12-05T08:40:41Z",
+        "status": "COMPLETED",
+        "workflowName": "workflo CLI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:41:12Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233556/job/145612381059",
+        "name": "test (windows-latest, 3.11)",
+        "startedAt": "2026-12-05T08:39:55Z",
+        "status": "COMPLETED",
+        "workflowName": "workflo CLI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:41:36Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233556/job/145612381311",
+        "name": "test (windows-latest, 3.12)",
+        "startedAt": "2026-12-05T08:40:39Z",
+        "status": "COMPLETED",
+        "workflowName": "workflo CLI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:40:48Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233594/job/145612699511",
+        "name": "docker",
+        "startedAt": "2026-12-05T08:40:49Z",
+        "status": "COMPLETED",
+        "workflowName": "Worker Engine CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:41:06Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233541/job/145612381314",
+        "name": "contracts",
+        "startedAt": "2026-12-05T08:40:50Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:40:58Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233581/job/145612380992",
+        "name": "postgres-m1",
+        "startedAt": "2026-12-05T08:39:38Z",
+        "status": "COMPLETED",
+        "workflowName": "Control Plane CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:40:54Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233640/job/145612381351",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T08:40:25Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:41:19Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233556/job/145612381306",
+        "name": "dry-run-matrix",
+        "startedAt": "2026-12-05T08:40:52Z",
+        "status": "COMPLETED",
+        "workflowName": "workflo CLI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:42:58Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233541/job/145612381300",
+        "name": "workspace",
+        "startedAt": "2026-12-05T08:40:20Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:40:13Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233541/job/145612381050",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T08:39:58Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:40:58Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233541/job/145612381230",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T08:40:04Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:40:51Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233541/job/145612381260",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T08:40:21Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:45:45Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500233541/job/145612963975",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T08:41:50Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  }
+]

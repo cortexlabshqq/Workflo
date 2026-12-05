@@ -1,0 +1,4 @@
+{
+  "captured_output_sha256": "39acc9a57ed0af9173227d8fba0335f90b5e2a4ea12447c221eee16b143f9354",
+  "output": "Scope: all 9 workspace projects\nLockfile is up to date, resolution step is skipped\nAlready up to date\n\ndevDependencies:\n+ @eslint/js 9.39.5\n+ @typescript-eslint/eslint-plugin 8.74.0\n+ @typescript-eslint/parser 8.74.0\n+ eslint 10.16.0\n+ eslint-config-prettier 9.1.2\n+ globals 17.14.0\n+ prettier 3.9.10\n+ turbo 2.11.13\n+ typescript 6.0.3\n\npackages/npm-workflo postinstall$ node scripts/postinstall.js\npackages/npm-workflo postinstall: @cortexstudio/workflo postinstall: setting up Python engine...\npackages/npm-workflo postinstall: \u2713 workflo engine already installed (marker match) \u2014 skipping.\npackages/npm-workflo postinstall: Done\nDone in 2.1s\n[rtk] /!\\ No hook installed \u2014 run `rtk init -g` for automatic token savings\n"
+}

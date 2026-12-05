@@ -1,0 +1,6 @@
+
+> workflo-dashboard@0.1.0 typecheck
+> node scripts/check-typescript-toolchain.mjs --noEmit
+
+Tooling API 6.0.2; Version 7.0.2
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "rtk",
+    "proxy",
+    "pnpm",
+    "--dir",
+    "apps/dashboard",
+    "exec",
+    "tsc6",
+    "--version"
+  ],
+  "exit_code": 0,
+  "seconds": 1.25
+}

@@ -6,14 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint . --max-warnings=0"
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "node scripts/check-typescript-toolchain.mjs --noEmit"
   },
   "dependencies": {
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "@tanstack/react-query": "^5.108.4",
-    "lucide-react": "^1.77.0",
+    "lucide-react": "^1.86.0",
     "recharts": "^3.11.3"
   },
   "devDependencies": {
@@ -27,7 +28,7 @@
     "eslint-config-next": "^16.4.6",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.3.0"
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript7": "npm:typescript@^7.0.2"
   }
 }
-

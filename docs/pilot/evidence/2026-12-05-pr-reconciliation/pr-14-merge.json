@@ -1,0 +1,157 @@
+{
+  "preflight": {
+    "headRefOid": "c49141fec409b1d29b68a134bde80d31a32b8d72",
+    "isDraft": false,
+    "mergeStateStatus": "CLEAN",
+    "mergeable": "MERGEABLE",
+    "reviewDecision": "",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:27:02Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507581/job/145556490296",
+        "name": "validate",
+        "startedAt": "2026-12-05T05:25:00Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:21:46Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507648/job/145556491102",
+        "name": "backend",
+        "startedAt": "2026-12-05T05:20:44Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:24:08Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507611/job/145556490651",
+        "name": "build",
+        "startedAt": "2026-12-05T05:23:33Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:21:07Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482500103/job/145556466278",
+        "name": "build",
+        "startedAt": "2026-12-05T05:20:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:14:51Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507549/job/145556490226",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T05:14:37Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:22:36Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507580/job/145556490837",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T05:22:04Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:31:11Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507503/job/145556490245",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T05:22:14Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:14:05Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507648/job/145556490970",
+        "name": "contracts",
+        "startedAt": "2026-12-05T05:13:52Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:20:36Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507580/job/145556490587",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T05:20:03Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:28:07Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507648/job/145556491140",
+        "name": "workspace",
+        "startedAt": "2026-12-05T05:25:35Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:25:56Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507648/job/145556491141",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T05:25:43Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:25:59Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507648/job/145556491122",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T05:24:50Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:26:21Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507648/job/145556491225",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T05:25:44Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:30:37Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482507648/job/145560739839",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T05:26:23Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  "reason": "Reviewed all four files: development-only Node types are aligned, with matching pnpm importer and transitive type snapshots. No runtime source or production dependency behavior changes. Workspace typecheck/tests and both application builds pass at the reviewed head.",
+  "result": {
+    "sha": "4b54a78fc394d335ab1c195be4fe009a2951fca5",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  }
+}

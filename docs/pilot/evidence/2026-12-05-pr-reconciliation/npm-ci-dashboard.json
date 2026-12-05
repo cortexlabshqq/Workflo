@@ -1,0 +1,15 @@
+{
+  "command": [
+    "rtk",
+    "proxy",
+    "npm",
+    "ci",
+    "--prefix",
+    "apps/dashboard",
+    "--no-audit",
+    "--no-fund",
+    "--registry=https://registry.npmjs.org"
+  ],
+  "exit_code": 0,
+  "seconds": 62.32
+}

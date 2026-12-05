@@ -3,5 +3,10 @@
 *.go text eol=lf
 go.mod text eol=lf
 go.sum text eol=lf
+# Keep dependency merges stable across Windows and Linux.
+package.json text eol=lf
+package-lock.json text eol=lf
+pnpm-lock.yaml text eol=lf
+tsconfig.json text eol=lf
 # Verification hashes must remain valid on Windows checkouts as well.
 docs/pilot/evidence/** text eol=lf

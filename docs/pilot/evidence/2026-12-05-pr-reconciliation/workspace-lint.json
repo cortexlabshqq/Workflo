@@ -1,0 +1,10 @@
+{
+  "command": [
+    "rtk",
+    "proxy",
+    "pnpm",
+    "lint"
+  ],
+  "exit_code": 0,
+  "seconds": 12.2
+}

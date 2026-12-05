@@ -1,0 +1,157 @@
+{
+  "preflight": {
+    "headRefOid": "59170bd1e133f1816958a6c2cf055f13df7bf453",
+    "isDraft": false,
+    "mergeStateStatus": "CLEAN",
+    "mergeable": "MERGEABLE",
+    "reviewDecision": "",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:47:42Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743796/job/145613963676",
+        "name": "validate",
+        "startedAt": "2026-12-05T08:45:47Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:33Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743688/job/145613963280",
+        "name": "backend",
+        "startedAt": "2026-12-05T08:45:43Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:38Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743806/job/145613963533",
+        "name": "build",
+        "startedAt": "2026-12-05T08:46:02Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:19Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500739045/job/145613949694",
+        "name": "build",
+        "startedAt": "2026-12-05T08:45:40Z",
+        "status": "COMPLETED",
+        "workflowName": "Dashboard CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:45:55Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743798/job/145613963355",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T08:45:44Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:07Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743718/job/145613963271",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T08:45:43Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:53:53Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743714/job/145613963736",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T08:45:56Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:00Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743688/job/145613963528",
+        "name": "contracts",
+        "startedAt": "2026-12-05T08:45:44Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:13Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743718/job/145613963114",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T08:45:43Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:48:31Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743688/job/145613963578",
+        "name": "workspace",
+        "startedAt": "2026-12-05T08:46:09Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:27Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743688/job/145613963587",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T08:46:09Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:41Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743688/job/145613963460",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T08:45:43Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:46:26Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743688/job/145613963590",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T08:45:43Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T08:50:40Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47500743688/job/145614228218",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T08:46:51Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  "reason": "Reviewed Recharts 3.11.3 patch and coordinated dashboard npm/pnpm state. Frozen install and all hosted PR checks passed. No contract, trust or execution-boundary changes.",
+  "result": {
+    "sha": "700d46486b21efbe2761a6d28c4a7fc597f5fe36",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  }
+}

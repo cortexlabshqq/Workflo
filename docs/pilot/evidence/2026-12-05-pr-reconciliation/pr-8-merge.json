@@ -1,0 +1,137 @@
+{
+  "preflight": {
+    "headRefOid": "0fe99daf51a95faafd22391aaaf1d882dea41347",
+    "isDraft": false,
+    "mergeStateStatus": "CLEAN",
+    "mergeable": "MERGEABLE",
+    "reviewDecision": "",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:15:51Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260375/job/145555701305",
+        "name": "validate",
+        "startedAt": "2026-12-05T05:13:46Z",
+        "status": "COMPLETED",
+        "workflowName": "Architecture Review"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:24:35Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260495/job/145555702151",
+        "name": "backend",
+        "startedAt": "2026-12-05T05:23:31Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:11:21Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260407/job/145555701725",
+        "name": "Bandit (medium+) + credential patterns",
+        "startedAt": "2026-12-05T05:11:09Z",
+        "status": "COMPLETED",
+        "workflowName": "Security Scan"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:09:35Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260463/job/145555701950",
+        "name": "Action produces a valid run plan",
+        "startedAt": "2026-12-05T05:09:05Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:25:33Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260446/job/145555701862",
+        "name": "linux-sandbox-gate",
+        "startedAt": "2026-12-05T05:17:21Z",
+        "status": "COMPLETED",
+        "workflowName": "linux-gate"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:18:22Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260495/job/145555702138",
+        "name": "contracts",
+        "startedAt": "2026-12-05T05:18:07Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:09:04Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260463/job/145555701775",
+        "name": "Action fails closed without a sandbox runtime",
+        "startedAt": "2026-12-05T05:08:37Z",
+        "status": "COMPLETED",
+        "workflowName": "Workflo QA"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:16:54Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260495/job/145555702104",
+        "name": "workspace",
+        "startedAt": "2026-12-05T05:14:34Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:11:44Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260495/job/145555701934",
+        "name": "ai-integration",
+        "startedAt": "2026-12-05T05:11:30Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:16:25Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260495/job/145555702145",
+        "name": "nextjs (frontend)",
+        "startedAt": "2026-12-05T05:15:20Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:21:01Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260495/job/145555702092",
+        "name": "nextjs (apps/dashboard)",
+        "startedAt": "2026-12-05T05:20:18Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-05T05:29:16Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/cortexlabshqq/Workflo/actions/runs/47482260495/job/145560239715",
+        "name": "docker-build",
+        "startedAt": "2026-12-05T05:25:06Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ]
+  },
+  "reason": "Verified the docker/build-push-action v7.4.0 full commit against the maintainer release. The diff only aligns existing CD action references with the version already used elsewhere in the repo, preserving permissions, contexts and registry destinations. Current CI is green.",
+  "result": {
+    "sha": "7ef815c14b7b3fca2ce03cf15530ec3502c633fa",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  }
+}

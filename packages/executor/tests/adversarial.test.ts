@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { EvidenceLedger } from "@workflo/events";
@@ -11,9 +11,67 @@ import {
   TESTFAIL_FIXTURE_FILES,
   CHILD_DAEMON_FIXTURE_FILES,
 } from "./fixtures";
-import { pidAlive } from "../src/process-utils";
+import { collectDescendants, killPid, killTree, pidAlive } from "../src/process-utils";
 
 describe("adversarial execution paths", () => {
+  it("cleans known roots after snapshot failure and never reports verified teardown", async () => {
+    const db = appDb();
+    const remote = await createFixtureRemote(HANG_FIXTURE_FILES, "snapshot-failure");
+    const t = await makeExecFixture(db, "snapshot-failure");
+    const roots: number[] = [];
+    const cleanupPids = new Set<number>();
+    const originalExec = t.runner.exec.bind(t.runner);
+    const originalSpawn = t.runner.spawn.bind(t.runner);
+    let snapshotFailed = false;
+    const spawn = vi.spyOn(t.runner, "spawn").mockImplementation((...args) => {
+      const handle = originalSpawn(...args);
+      roots.push(handle.pid);
+      return handle;
+    });
+    const exec = vi.spyOn(t.runner, "exec").mockImplementation(async (command, args, options) => {
+      if (command === "ps" || (command === "powershell.exe" && args.some(arg => arg.includes("Win32_Process")))) {
+        // The scenario is entered even if this auxiliary discovery itself
+        // fails (for example, a cold Windows CIM query times out).
+        snapshotFailed = true;
+        // Retain fixture-owned descendants solely for this test's emergency
+        // cleanup. The pipeline receives an actual failed snapshot result.
+        const direct = { exec: originalExec } as typeof t.runner;
+        for (const pid of await collectDescendants(direct, roots)) cleanupPids.add(pid);
+        return { code: 1, stdout: "", stderr: "forced snapshot failure", signal: null };
+      }
+      return originalExec(command, args, options);
+    });
+    try {
+      const ledger = new EvidenceLedger(db);
+      const report = await runExecutionPipeline({
+        ctx: t.ctx, db, ledger, runner: t.runner, runId: t.runId,
+        ingest: { url: remote.url, ref: "main", destRoot: t.destRoot, sandboxId: "sbx-snapshot-failure" },
+        sandboxMode: "unsandboxed-test-runner",
+        health: { port: 49105, timeoutMs: 1500, intervalMs: 150 },
+      });
+      const events = await ledger.getRunEvents(t.ctx, t.runId);
+      expect(snapshotFailed, JSON.stringify({
+        report,
+        phases: events.map(({ event_type, status, summary }) => ({ event_type, status, summary })),
+      })).toBe(true);
+      expect(roots.length).toBeGreaterThan(0);
+      for (const pid of roots) expect(await pidAlive(t.runner, pid)).toBe(false);
+      expect(report.teardownVerified).toBe(false);
+      const teardown = events.at(-1)!;
+      expect(teardown.event_type).toBe("TEARDOWN_VERIFIED");
+      expect(teardown.status).toBe("error");
+      expect((teardown.payload as { processesGone: boolean }).processesGone).toBe(false);
+    } finally {
+      exec.mockRestore();
+      spawn.mockRestore();
+      for (const pid of roots) await killTree(t.runner, pid);
+      for (const pid of cleanupPids) await killPid(t.runner, pid);
+      await remote.cleanup();
+      await t.cleanup();
+      await db.close();
+    }
+  }, 120_000);
+
   it("app crashes at startup → CRASHED → run FAILED → teardown still verified", async () => {
     const db = appDb();
     const remote = await createFixtureRemote(CRASH_FIXTURE_FILES, "crash");
