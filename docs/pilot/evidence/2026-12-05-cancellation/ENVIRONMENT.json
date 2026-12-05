@@ -1,0 +1,22 @@
+{
+  "class": "LOCAL_INTEGRATION_TESTED, WSL2; not Firecracker acceptance",
+  "python": "3.14.7",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "postgresql": "18.6 (Debian 18.6-3)",
+  "runtime_role": {
+    "role": "workflo_runtime",
+    "superuser": false,
+    "bypassrls": false
+  },
+  "go": "go version go1.26.7 linux/amd64",
+  "packages": {
+    "pytest": "9.1.1",
+    "pytest-asyncio": "1.5.0",
+    "fastapi": "0.135.3",
+    "sqlalchemy": "2.0.48",
+    "asyncpg": "0.32.0",
+    "pydantic": "2.13.4",
+    "cryptography": "49.0.0",
+    "ruff": "0.17.6"
+  }
+}
