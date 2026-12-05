@@ -1,0 +1,14 @@
+{
+  "source_commit": "8458c539bf572a2a7dd5dbb6f631b45405252752",
+  "checks": [
+    {"cwd": "worker", "identity": "Linux root for synthetic UID boundary only", "command": ["python", "-m", "pytest", "-q", "tests/test_m1_pinned_source.py", "-k", "pinned_pytest_protocol", "--basetemp=/tmp/workflo-pilot-20261205-guest-tests", "--tb=short"], "exit_code": 0, "passed": 2, "deselected": 7, "class": "synthetic VMM; real Git/pytest subprocesses, not KVM"},
+    {"cwd": "apps/workflo-cli-go", "command": ["go", "mod", "tidy", "-diff"], "exit_code": 0, "output": ""},
+    {"cwd": "apps/workflo-cli-go", "command": ["gofmt", "-l", "cmd", "internal"], "exit_code": 0, "output": ""},
+    {"cwd": ".", "command": ["python", "-m", "ruff", "check", "--output-format", "concise", "apps/control-plane/app/services/m1_cancellation.py", "apps/control-plane/app/services/m1_recovery.py", "apps/control-plane/tests/test_m1_cancellation_postgres.py", "packages/workflo-schema/src/workflo_schema/contracts/m1_recovery.py"], "exit_code": 0, "output": "All checks passed!"},
+    {"cwd": "apps/workflo-cli-go", "command": ["python", "tests/integration_health.py", "<built-linux-binary>"], "exit_code": 0, "passed_probes": 45, "concurrent_clients": 15, "class": "local FastAPI health only; not readiness or KVM"},
+    {"platform": "Windows amd64", "command": ["workflo-windows-amd64.exe", "--version"], "exit_code": 0, "output": "workflo 0.0.0-dev (windows/amd64)"},
+    {"platform": "Windows amd64", "command": ["workflo-windows-amd64.exe", "cancel", "--help"], "exit_code": 0, "output": "Usage: workflo cancel <run-id> [--json]"},
+    {"command": ["git", "diff", "--check"], "exit_code": 0, "output": ""},
+    {"check": "PyYAML parsed .github/workflows/control-plane.yml and asserted the PostgreSQL image digest", "exit_code": 0, "class": "local YAML parse; not hosted workflow execution"}
+  ]
+}

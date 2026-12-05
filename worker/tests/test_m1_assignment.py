@@ -182,3 +182,46 @@ def test_worker_heartbeat_controls_execution_and_completion(renewal, monkeypatch
             await client.aclose()
 
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("cancel_at", [1, 2])
+def test_worker_cancellation_stops_and_reports_without_claiming_clean_teardown(cancel_at):
+    envelope, keys = fixture_claim()
+    stopped = Event()
+    executed = []
+    completions = []
+
+    def request_handler(request):
+        if request.url.path.endswith("/claims"):
+            return httpx.Response(200, json=envelope)
+        body = json.loads(request.content)
+        if request.url.path.endswith("/heartbeat"):
+            return httpx.Response(200, json={**envelope["lease"], "cancel_requested": body["sequence"] >= cancel_at})
+        completions.append(body)
+        return httpx.Response(200, json={"completion_status": "recorded"})
+
+    def execute(claim, should_stop):
+        executed.append(True)
+        for _ in range(200):
+            if should_stop():
+                stopped.set()  # A fake teardown, not real KVM evidence.
+                return WorkerCompletion(status="execution_failed")
+            stopped.wait(0.01)
+        raise AssertionError("cancellation was not delivered")
+
+    async def scenario():
+        client = M1RunnerClient("https://control.example", "fixture-runner", Ed25519PrivateKey.generate(),
+                                transport=httpx.MockTransport(request_handler))
+        try:
+            worker = M1Worker(client, project_id="fixture-project", assignment_keys=keys,
+                              execute=execute, heartbeat_seconds=0.01)
+            assert await worker.run_once() == {"completion_status": "recorded"}
+        finally:
+            await client.aclose()
+
+    asyncio.run(scenario())
+    assert bool(executed) == (cancel_at == 2)
+    assert cancel_at == 1 or stopped.is_set()
+    assert len(completions) == 1
+    assert completions[0]["result"]["status"] == "cancelled"
+    assert completions[0]["result"]["qa_verdict"] == "not_run"

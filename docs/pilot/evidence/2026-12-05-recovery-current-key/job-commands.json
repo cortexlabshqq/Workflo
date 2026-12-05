@@ -1,0 +1,292 @@
+[
+  {
+    "label": "check-name-workflo-p1-key-postgres-0b911a7",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "container",
+      "inspect",
+      "workflo-p1-key-postgres-0b911a7"
+    ],
+    "exit_code": 1,
+    "transcript": "01-check-name-workflo-p1-key-postgres-0b911a7.txt"
+  },
+  {
+    "label": "check-name-workflo-p1-key-python-0b911a7",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "container",
+      "inspect",
+      "workflo-p1-key-python-0b911a7"
+    ],
+    "exit_code": 1,
+    "transcript": "02-check-name-workflo-p1-key-python-0b911a7.txt"
+  },
+  {
+    "label": "start-postgres",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "run",
+      "-d",
+      "--name",
+      "workflo-p1-key-postgres-0b911a7",
+      "-e",
+      "POSTGRES_DB=workflo_test",
+      "-e",
+      "POSTGRES_PASSWORD=synthetic_schema_owner_only",
+      "postgres:16.16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a"
+    ],
+    "exit_code": 0,
+    "transcript": "03-start-postgres.txt"
+  },
+  {
+    "label": "start-python",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "run",
+      "-d",
+      "--name",
+      "workflo-p1-key-python-0b911a7",
+      "--network",
+      "container:workflo-p1-key-postgres-0b911a7",
+      "python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1",
+      "sleep",
+      "infinity"
+    ],
+    "exit_code": 0,
+    "transcript": "04-start-python.txt"
+  },
+  {
+    "label": "copy-tracked-source",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "cp",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\p1-ci-source.tar",
+      "workflo-p1-key-python-0b911a7:/source.tar"
+    ],
+    "exit_code": 0,
+    "transcript": "05-copy-tracked-source.txt"
+  },
+  {
+    "label": "prepare-runner",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "exec",
+      "workflo-p1-key-python-0b911a7",
+      "bash",
+      "-euo",
+      "pipefail",
+      "-c",
+      "mkdir /work; tar -xf /source.tar -C /work; apt-get update; apt-get install -y --no-install-recommends postgresql-client"
+    ],
+    "exit_code": 0,
+    "transcript": "06-prepare-runner.txt"
+  },
+  {
+    "label": "versions",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "exec",
+      "workflo-p1-key-python-0b911a7",
+      "bash",
+      "-euo",
+      "pipefail",
+      "-c",
+      "python --version; psql --version"
+    ],
+    "exit_code": 0,
+    "transcript": "07-versions.txt"
+  },
+  {
+    "label": "postgres-version",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "exec",
+      "workflo-p1-key-postgres-0b911a7",
+      "postgres",
+      "--version"
+    ],
+    "exit_code": 0,
+    "transcript": "08-postgres-version.txt"
+  },
+  {
+    "label": "job-1",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "exec",
+      "-w",
+      "/work/.",
+      "-e",
+      "PYTHONUNBUFFERED=1",
+      "-e",
+      "WORKFLO_TEST_POSTGRES_URL=postgresql+asyncpg://workflo_runtime:synthetic_runtime_only@127.0.0.1:5432/workflo_test",
+      "workflo-p1-key-python-0b911a7",
+      "bash",
+      "-euo",
+      "pipefail",
+      "-c",
+      "python -m pip install -e ./packages/workflo-schema -e ./packages/workflo-utils \\\n  -e ./packages/sandbox-isolation -e ./apps/sandbox-executor -e ./worker \\\n  -e './apps/control-plane[dev,postgres]'\n"
+    ],
+    "exit_code": 0,
+    "transcript": "09-job-1.txt"
+  },
+  {
+    "label": "job-2",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "exec",
+      "-w",
+      "/work/apps/control-plane",
+      "-e",
+      "PYTHONUNBUFFERED=1",
+      "-e",
+      "WORKFLO_TEST_POSTGRES_URL=postgresql+asyncpg://workflo_runtime:synthetic_runtime_only@127.0.0.1:5432/workflo_test",
+      "-e",
+      "DATABASE_URL=postgresql+asyncpg://postgres:synthetic_schema_owner_only@127.0.0.1:5432/workflo_test",
+      "workflo-p1-key-python-0b911a7",
+      "bash",
+      "-euo",
+      "pipefail",
+      "-c",
+      "python -m app.db.bootstrap_schema"
+    ],
+    "exit_code": 0,
+    "transcript": "10-job-2.txt"
+  },
+  {
+    "label": "job-3",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "exec",
+      "-w",
+      "/work/.",
+      "-e",
+      "PYTHONUNBUFFERED=1",
+      "-e",
+      "WORKFLO_TEST_POSTGRES_URL=postgresql+asyncpg://workflo_runtime:synthetic_runtime_only@127.0.0.1:5432/workflo_test",
+      "-e",
+      "PGPASSWORD=synthetic_schema_owner_only",
+      "workflo-p1-key-python-0b911a7",
+      "bash",
+      "-euo",
+      "pipefail",
+      "-c",
+      "psql -h 127.0.0.1 -U postgres -d workflo_test -v ON_ERROR_STOP=1 <<'SQL'\nCREATE ROLE workflo_runtime LOGIN PASSWORD 'synthetic_runtime_only'\n  NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;\nGRANT USAGE ON SCHEMA public TO workflo_runtime;\nGRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO workflo_runtime;\nGRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO workflo_runtime;\nSQL\n"
+    ],
+    "exit_code": 0,
+    "transcript": "11-job-3.txt"
+  },
+  {
+    "label": "job-4",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "exec",
+      "-w",
+      "/work/apps/control-plane",
+      "-e",
+      "PYTHONUNBUFFERED=1",
+      "-e",
+      "WORKFLO_TEST_POSTGRES_URL=postgresql+asyncpg://workflo_runtime:synthetic_runtime_only@127.0.0.1:5432/workflo_test",
+      "workflo-p1-key-python-0b911a7",
+      "bash",
+      "-euo",
+      "pipefail",
+      "-c",
+      "python -m pytest -q tests/test_postgres_rls_integration.py \\\n  tests/test_v2_authorization_postgres.py tests/test_m1_admission_postgres.py \\\n  tests/test_m1_runner_claims_postgres.py tests/test_m1_verified_evidence_postgres.py \\\n  tests/test_m1_cancellation_postgres.py --junitxml=postgres-m1.xml\npython - <<'PY'\nfrom xml.etree import ElementTree\nsuites = ElementTree.parse('postgres-m1.xml').getroot().iter('testsuite')\ntotals = {key: 0 for key in ('tests', 'failures', 'errors', 'skipped')}\nfor suite in suites:\n    for key in totals:\n        totals[key] += int(suite.get(key, '0'))\nif not totals['tests'] or any(totals[key] for key in ('failures', 'errors', 'skipped')):\n    raise SystemExit(f'PostgreSQL integration evidence is incomplete: {totals}')\nprint(totals)\nPY\n"
+    ],
+    "exit_code": 0,
+    "transcript": "12-job-4.txt"
+  },
+  {
+    "label": "copy-junit",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "cp",
+      "workflo-p1-key-python-0b911a7:/work/apps/control-plane/postgres-m1.xml",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-14day\\docs\\pilot\\evidence\\2026-12-05-recovery-current-key\\postgres-m1.xml"
+    ],
+    "exit_code": 0,
+    "transcript": "13-copy-junit.txt"
+  },
+  {
+    "label": "remove-task-workflo-p1-key-python-0b911a7",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "rm",
+      "-f",
+      "workflo-p1-key-python-0b911a7"
+    ],
+    "exit_code": 0,
+    "transcript": "14-remove-task-workflo-p1-key-python-0b911a7.txt"
+  },
+  {
+    "label": "remove-task-workflo-p1-key-postgres-0b911a7",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "--config",
+      "C:\\Users\\21330\\Documents\\workflo\\.worktrees\\pilot-test-tools\\docker-empty",
+      "rm",
+      "-f",
+      "workflo-p1-key-postgres-0b911a7"
+    ],
+    "exit_code": 0,
+    "transcript": "15-remove-task-workflo-p1-key-postgres-0b911a7.txt"
+  }
+]

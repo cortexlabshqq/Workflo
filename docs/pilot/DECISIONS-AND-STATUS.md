@@ -481,3 +481,89 @@ Provision `PinnedRepositoryAdapter` with an operator-controlled `(project_id, re
 | Linux worker with Git and Python 3.12, `python -m pytest -q -ra --tb=short` | Exit 0, 157 passed. The local protocol harness used the real Git object verifier and pytest subprocess. Four KVM checks skipped because `/dev/kvm` was unavailable. |
 
 **Remaining integration.** Gate B requires an authorized Linux KVM host with the pinned, provisioned guest image and real Firecracker isolation controls. Automated GitHub mirror acquisition, guest image build provenance, independent evidence and teardown verification, receipt issuance and safe runner-slot recovery remain open.
+
+## P4/P9 — Native live commands and verification reads (2026-12-05)
+
+The Go CLI submits an exact GitHub commit to the signed-in project with an explicit policy, runner or pool, and idempotency key. It reads current run status, fetches worker evidence metadata, downloads the original published receipt envelope and verifies a v5 signature offline against a pinned Ed25519 public key. The OS vault continues to hold rotating credentials. Its process lock file holds no credentials.
+
+The control plane reads observations from the project-scoped worker completion record. Optional read-only receipt publication uses an independent key, validates the signed run and runtime binding, and preserves the signed envelope bytes. A recorded worker completion alone leaves the receipt unavailable. The external verifier and signer, the complete evidence artifact bundle, full offline evidence validation, and real KVM acceptance remain open.
+
+| Check | Result |
+|---|---|
+| Native `go test -count=1 ./...`, `go vet ./...`, and Linux amd64 `go build -mod=readonly ./...` | Passed. The three native test packages also passed in Linux. The CLI integration test exercised refresh rotation, live submission and status against an HTTP fixture, exact receipt download, and offline key verification. |
+| PostgreSQL authorization, isolation, admission and worker publication integration | 14 passed. The receipt case also passed a final targeted rerun with rejection of the assignment signer. The publication fixture uses synthetic signed evidence. |
+| Full control-plane suite with PostgreSQL enabled | 199 passed. |
+| Linux worker suite | 157 passed. Four KVM checks skipped because `/dev/kvm` was unavailable. |
+
+## P9 — Evidence bundles and isolated receipt publication (2026-12-05)
+
+The worker records a canonical, metadata-only bundle through signed completion. The optional `M1Worker(evidence_spool=...)` directory receives a write-once `<run_id>.json` after PostgreSQL acknowledges that completion. The project-scoped worker-bundle endpoint can recover the same bytes if spool publication fails. Each bundle binds the guest manifest and output digests to project, attempt, source, policy, image and redacted worker teardown.
+
+The separate `python -m sandbox_isolation.m1_signer` publisher pairs the worker bundle with a canonical `<run_id>.json` from an independently operated KVM observer. The observer signs `workflo-m1-kvm-observation-v1` followed by NUL and the canonical `observation` object. It signs only after measuring the actual KVM boundary, jailer, source, guest identity, egress, resource limits, and all eight teardown checks. The publisher verifies the observer signature and worker digest, builds the two-record evidence ledger, and invokes the configured signing adapter automatically. Pinned runner, assignment, observer, and receipt public keys must all be distinct.
+
+Run the publisher once or use `--watch`. Supply separate `--worker-dir`, `--observer-dir`, and `--output-dir` paths, the pilot `--runner-id`, Ed25519 PEMs via `--runner-key`, `--assignment-key`, `--observer-key` and `--signer-key`, and `--provider kms` or `hsm`. `--sign-command` is an operator-owned absolute executable that signs the DSSE pre-authentication bytes from stdin and returns the 64 raw Ed25519 signature bytes on stdout. It holds or accesses the KMS/HSM credentials outside the worker and control plane. Mount the publisher output read-only at the API with the configured receipt and observer public keys. The publisher writes the verified evidence bundle before the receipt and refuses replacement with different bytes.
+
+| Check | Result |
+|---|---|
+| Full control-plane suite with PostgreSQL enabled | 200 passed, including scoped bundle intake, observer forgery rejection, idempotent signing, project isolation and tamper rejection. |
+| Native Go tests and `go vet` | Passed. The offline binary verified a Python-issued fixture receipt and independent observation, returned the verified QA findings status, and rejected a modified bundle. |
+| Schema and sandbox-isolation suites | 312 and 87 passed respectively. Export check found 24 current schemas. |
+| Linux worker suite | 157 passed, four skipped because `/dev/kvm` was unavailable. |
+
+**Remaining integration.** No `/dev/kvm` was available in the test environment. The launch still needs an authorized KVM host and image, an independently operated host observer producing measured attestations, and the real KMS/HSM adapter. Synthetic observer and signing keys exercise the data and trust boundaries. The bundle verifies embedded metadata and commitments to test output; it carries no raw stdout or JUnit bytes.
+
+## 14-day pilot — Cancellation and safe recovery (2026-12-05)
+
+Owner-authorized Codex implementation at
+`8458c539bf572a2a7dd5dbb6f631b45405252752`, based on the plan's exact
+`d0e1d39385ea86370a53c0d61f18d2ff052c57b0` implementation. The original dirty
+checkout was preserved; work is in `impl/pilot-cancellation-20261205`.
+
+M1 cancellation is now durable and scoped. Unclaimed work can be cancelled
+atomically; claimed work stays `CANCEL_REQUESTED` after worker acknowledgement.
+Operator recovery requires independently signed, fully scoped positive cleanup
+evidence, retains lease history, advances the fence, and preserves original
+signing-role separation across key rotation. Neither timeout nor worker testimony
+releases a slot. The Go client implements `cancel`. The control-plane workflow
+adds a mandatory non-owner PostgreSQL integration job with no skipped cases.
+
+Author verification: control plane **206 passed**, schema **312 passed**, receipt
+compatibility **87 passed**, worker **157 passed / 6 skipped**. Two skipped guest
+UID cases passed when rerun under the required Linux identity; four KVM checks
+remain unproven. Native race tests: **44 top-level functions and 48 subcases/seeds
+passed**; vet, formatting, module consistency and schema exports pass. Unsigned
+development builds exist for Linux amd64, macOS arm64 and Windows amd64; Linux
+repeat build is byte-identical, Linux and Windows help/version smoke checks pass.
+These are local development results, not clean-install or release acceptance.
+
+See [author evidence](evidence/2026-12-05-cancellation/REPORT.md),
+[cancellation and recovery operations](CANCELLATION-AND-RECOVERY.md), and
+[the 14-day exit tracker](14-DAY-DELIVERY-STATUS.md). Real pilot host/artifact
+selection, independent live observation, real signing, separate-machine offline
+verification, resource/egress fault qualification and independent acceptance
+remain **BLOCKED / NOT PROVEN**. No merge, deployment or release was performed.
+
+## P1 recovery-key review repair (2026-12-05)
+
+Independent owner-supplied review found that a configured runner key could be
+accepted as a cleanup observer before runner presence refreshed. The active
+Codex implementation owner reproduced the defect with two PostgreSQL failures,
+then repaired it at `0b911a7b55db04503454b8a7c4151e87a714e0cc`: the recovery deny
+set now includes every currently configured runner key, in addition to the
+original and recorded signing-role exclusions. Regression cases cover both the
+claimed runner and another project's runner, retain the fence on rejection,
+and confirm that an independent observer still works.
+
+The cancellation suite passed **8 tests** on the isolated PostgreSQL development
+cluster. The checked-in `postgres-m1` job's four shell steps then ran locally
+with Python 3.11.18 and the pinned PostgreSQL 16.16 image: **23 passed, 0 failures,
+0 errors, 0 skipped**, including the zero-skip XML guard. This is local container
+job execution, not hosted GitHub Actions. GPT-6 Luna completed a separate
+read-only review of the exact repair commit and evidence with no additional
+findings in scope; it did not independently rerun the tests.
+
+Push and draft PR remain held for the owner's next decision. The KVM, live
+observer, production signer, resource/egress qualification and separate-machine
+verification gates remain **INCOMPLETE / NOT PROVEN**. See
+[the P1 finding](P1-RECOVERY-CURRENT-KEY-FINDING.md) and
+[repair evidence](evidence/2026-12-05-recovery-current-key/REPORT.md).

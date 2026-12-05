@@ -16,7 +16,7 @@ from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.crypto import utc_now
-from app.db.models import M1DispatchIntent, M1RunnerLease, M1RunnerPresence
+from app.db.models import M1AttemptResolution, M1DispatchIntent, M1RunnerLease, M1RunnerPresence
 from app.services.m1_admission import (
     AdmissionModel, AdmissionRejected, Digest, Identifier, ProfileRef, ResourceLimits,
     RunAdmissionRequest, StrictApproval, require_store, unavailable,
@@ -163,6 +163,7 @@ class M1Trust:
         })
         pending = await db.scalar(select(func.count()).select_from(M1DispatchIntent).where(
             M1DispatchIntent.project_id == request.project_id,
+            unresolved(M1DispatchIntent.attempt_id),
         ))
         if pending >= project.max_pending_runs:
             raise AdmissionRejected(429, "QUOTA_EXCEEDED", "The project's strict run quota is exhausted.")
@@ -185,11 +186,13 @@ class M1Trust:
             stalled = await db.scalar(select(M1RunnerLease.attempt_id).where(
                 M1RunnerLease.project_id == request.project_id, M1RunnerLease.runner_id == runner_id,
                 M1RunnerLease.expires_at <= now,
+                unresolved(M1RunnerLease.attempt_id),
             ).limit(1))
             if stalled is not None:
                 continue
             if not request.queue_if_busy and await db.scalar(select(M1DispatchIntent.attempt_id).where(
                 M1DispatchIntent.project_id == request.project_id, M1DispatchIntent.runner_id == runner_id,
+                unresolved(M1DispatchIntent.attempt_id),
             ).limit(1)) is not None:
                 continue
             return StrictApproval(
@@ -199,3 +202,9 @@ class M1Trust:
                 valid_until=min(runner.verified_until, (presence.seen_at + timedelta(seconds=RUNNER_FRESHNESS_SECONDS)).replace(tzinfo=timezone.utc)),
             )
         raise AdmissionRejected(422, "RUNNER_INELIGIBLE", "No approved runner is currently available.")
+
+
+def unresolved(attempt_id):
+    return ~select(M1AttemptResolution.attempt_id).where(
+        M1AttemptResolution.attempt_id == attempt_id, M1AttemptResolution.resolved_at.is_not(None),
+    ).exists()
