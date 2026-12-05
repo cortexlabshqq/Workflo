@@ -9,7 +9,7 @@ export const JudgeVerdictSchema = z.enum([
 ]);
 
 export const JudgeDecisionSchema = z.object({
-  findingId: z.string().uuid().optional(),
+  findingId: z.guid().optional(),
   title: z.string().max(300).optional(),
   summary: z.string().max(2000).optional(),
   verdict: JudgeVerdictSchema,
