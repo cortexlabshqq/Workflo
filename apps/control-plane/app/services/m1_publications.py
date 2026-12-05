@@ -11,7 +11,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.models import M1Run, M1RunAttempt, M1RunnerLease, M1WorkerProgress
+from app.db.models import M1AttemptResolution, M1Run, M1RunAttempt, M1RunnerLease, M1WorkerProgress
 from app.services.m1_admission import timestamp, unavailable
 from app.services.m1_trust import M1Trust
 from sandbox_isolation.m1_signer import receipt_payload, verify_observation
@@ -78,6 +78,9 @@ async def published_receipt(
 ) -> PublishedReceipt | None:
     if progress is None or (not directory and not trust_key_path):
         return None
+    control = await db.get(M1AttemptResolution, progress.attempt_id)
+    if control is not None and control.cancel_requested_at is not None:
+        return None  # Cancellation cannot be projected as a trusted completed run.
     if not directory or not trust_key_path or runner_trust is None or not _RUN_ID.fullmatch(run.id):
         raise unavailable()
     root, key_path = Path(directory), Path(trust_key_path)

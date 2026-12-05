@@ -18,7 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.crypto import utc_now
 from app.db.database import set_tenant_context
-from app.db.models import AuditEvent, M1DispatchIntent, M1Run, M1RunAttempt, M1RunnerLease, M1RunnerNonce, M1RunnerPresence, M1WorkerProgress, Project
+from app.db.models import AuditEvent, M1AttemptResolution, M1DispatchIntent, M1Run, M1RunAttempt, M1RunnerLease, M1RunnerNonce, M1RunnerPresence, M1WorkerProgress, Project
 from app.services.m1_admission import AdmissionModel, AdmissionRejected, Digest, Identifier, require_store, timestamp
 from app.services.m1_trust import M1Trust, ProjectApproval, RunnerRegistration, TrustConfig, hash_bytes
 from workflo_schema.contracts import LifecycleState
@@ -135,6 +135,10 @@ async def claim(db: AsyncSession, header: str, trust: M1Trust) -> dict | None:
     # A lease stays exclusive even after expiry, until teardown/fencing can resolve it.
     occupied = await db.scalar(select(M1RunnerLease.attempt_id).where(
         M1RunnerLease.project_id == project_id, M1RunnerLease.runner_id == request.sub,
+        ~select(M1AttemptResolution.attempt_id).where(
+            M1AttemptResolution.attempt_id == M1RunnerLease.attempt_id,
+            M1AttemptResolution.resolved_at.is_not(None),
+        ).exists(),
     ).limit(1))
     if occupied is not None:
         await db.commit()
@@ -159,7 +163,7 @@ async def claim(db: AsyncSession, header: str, trust: M1Trust) -> dict | None:
             ~select(M1RunnerLease.attempt_id).where(M1RunnerLease.attempt_id == M1DispatchIntent.attempt_id).exists(),
         )
         .order_by(M1DispatchIntent.created_at, M1DispatchIntent.attempt_id)
-        .limit(1).with_for_update(of=M1DispatchIntent, skip_locked=True)
+        .limit(1).with_for_update(of=[M1DispatchIntent, M1RunAttempt], skip_locked=True)
     )
     selected = (await db.execute(candidates)).one_or_none()
     if selected is None:
@@ -184,6 +188,10 @@ async def claim(db: AsyncSession, header: str, trust: M1Trust) -> dict | None:
     public_key = signing_key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
     signature = signing_key.sign(ASSIGNMENT_CONTEXT + canonical_bytes(assignment))
     db.add(lease)
+    db.add(M1AttemptResolution(
+        attempt_id=attempt.id, run_id=run.id, project_id=project_id,
+        runner_key_digest=registration.key_digest, assignment_key_digest=hash_bytes(public_key),
+    ))
     db.add(AuditEvent(
         actor_type="runner", actor_id=request.sub, organization_id=operation.organization, project_id=project_id,
         action="run.assigned", resource_type="m1_run", resource_id=run.id, outcome="success",
@@ -212,6 +220,9 @@ async def update_lease(
     if found is None:
         raise AdmissionRejected(404, "RESOURCE_NOT_FOUND", "Resource not found.")
     lease, attempt = found
+    control = await db.get(M1AttemptResolution, attempt_id)
+    if control is not None and control.resolved_at is not None:
+        raise AdmissionRejected(409, "LEASE_EXPIRED", "The attempt lease is no longer valid.")
     if lease.fencing_token != payload.fencing_token:
         raise AdmissionRejected(409, "LEASE_EXPIRED", "The attempt lease is no longer valid.")
 
@@ -241,6 +252,8 @@ async def update_lease(
     if submission:
         if progress.heartbeat_at is None:
             raise AdmissionRejected(409, "INVALID_STATE", "A lease heartbeat must precede completion.")
+        if submission.result.status == "cancelled" and (control is None or control.cancel_requested_at is None):
+            raise AdmissionRejected(409, "INVALID_STATE", "Cancellation was not requested for this attempt.")
         evidence = submission.result.evidence
         if evidence is not None:
             run = await db.scalar(select(M1Run).where(M1Run.id == lease.run_id, M1Run.project_id == project_id))

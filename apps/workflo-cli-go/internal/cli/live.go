@@ -132,6 +132,7 @@ type runSummary struct {
 	State            string               `json:"state"`
 	WorkerCompletion string               `json:"worker_completion_status,omitempty"`
 	ReceiptAvailable bool                 `json:"receipt_available"`
+	CancelRequested  bool                 `json:"cancel_requested"`
 	Outcome          *verificationOutcome `json:"outcome,omitempty"`
 }
 
@@ -197,7 +198,7 @@ func writeStatus(summary runSummary, machine bool, out, errOut io.Writer) int {
 	if machine {
 		err = json.NewEncoder(out).Encode(summary)
 	} else {
-		_, err = fmt.Fprintf(out, "Run: %s\nState: %s\nWorker completion: %s\nReceipt available: %t\n", summary.RunID, summary.State, summary.WorkerCompletion, summary.ReceiptAvailable)
+		_, err = fmt.Fprintf(out, "Run: %s\nState: %s\nCancellation requested: %t\nWorker completion: %s\nReceipt available: %t\n", summary.RunID, summary.State, summary.CancelRequested, summary.WorkerCompletion, summary.ReceiptAvailable)
 		if err == nil && summary.Outcome != nil {
 			_, err = fmt.Fprintf(out, "Execution: %s\nQA: %s\nTrust: %s\n", summary.Outcome.Execution, summary.Outcome.QA, summary.Outcome.Trust)
 		}
@@ -246,11 +247,23 @@ func readRunCommand(command string, args []string, out, errOut io.Writer) int {
 		limit = maxReceiptBytes
 	}
 	return withLive(errOut, func(live *liveSession) int {
-		status, body, err := live.client.RequestV2(live.ctx, http.MethodGet, path, live.access, "", nil, limit)
+		method := http.MethodGet
+		if command == "cancel" {
+			method = http.MethodPost
+		}
+		status, body, err := live.client.RequestV2(live.ctx, method, path, live.access, "", nil, limit)
 		if err != nil || status != http.StatusOK {
 			return liveError(errOut, status, err, false)
 		}
 		switch command {
+		case "cancel":
+			var result runSummary
+			if json.Unmarshal(body, &result) != nil || result.RunID != args[0] || !attemptID.MatchString(result.AttemptID) ||
+				(result.State != "CANCEL_REQUESTED" && result.State != "CANCELLED") || !result.CancelRequested ||
+				result.Outcome != nil || result.ReceiptAvailable || result.WorkerCompletion != "" {
+				return liveError(errOut, status, auth.ErrInvalidResponse, false)
+			}
+			return writeStatus(result, len(args) == 2, out, errOut)
 		case "receipt":
 			if receipt, err := parseReceipt(body); err != nil || receipt.RunID != args[0] {
 				return liveError(errOut, status, auth.ErrInvalidResponse, false)

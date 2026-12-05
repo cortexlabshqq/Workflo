@@ -131,7 +131,7 @@ def unavailable() -> AdmissionRejected:
 async def require_store(db: AsyncSession, *, runner_claims: bool = False) -> None:
     if not settings.rls_enabled or db.bind is None or db.bind.dialect.name != "postgresql":
         raise unavailable()
-    tables = ["m1_runs", "m1_run_attempts", "m1_dispatch_intents", "m1_worker_progress", "m1_runner_leases"]
+    tables = ["m1_runs", "m1_run_attempts", "m1_dispatch_intents", "m1_worker_progress", "m1_runner_leases", "m1_attempt_resolutions"]
     if runner_claims:
         tables.extend(["m1_runner_presence", "m1_runner_nonces"])
     protected = await db.scalar(text("""

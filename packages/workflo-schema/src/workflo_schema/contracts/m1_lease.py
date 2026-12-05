@@ -25,7 +25,7 @@ class WorkerHeartbeat(LeaseWireModel):
 
 
 class WorkerCompletion(LeaseWireModel):
-    status: Literal["reported", "blocked", "execution_failed"]
+    status: Literal["reported", "blocked", "execution_failed", "cancelled"]
     qa_verdict: Literal["pass", "fail", "inconclusive", "not_run"] = "not_run"
     evidence_digest: DigestString | None = None
     teardown: TeardownVerificationV1 | None = None

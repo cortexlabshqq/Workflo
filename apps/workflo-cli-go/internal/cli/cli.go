@@ -21,6 +21,7 @@ Commands:
   doctor       Report readiness; optionally check control-plane health
   run          Submit a pinned GitHub commit or preview it with --dry-run
   status       Read a run by ID
+  cancel       Request cancellation; cleanup must still be independently verified
   evidence     Read metadata or download a verified evidence bundle
   receipt      Download a published receipt by run ID
   verify       Check a receipt signature and evidence offline
@@ -54,7 +55,7 @@ func Run(args []string, out, errOut io.Writer) int {
 		return runAuth(args[1:], out, errOut)
 	case "run":
 		return runCommand(args[1:], out, errOut)
-	case "status", "evidence", "receipt":
+	case "status", "evidence", "receipt", "cancel":
 		return readRunCommand(args[0], args[1:], out, errOut)
 	case "verify":
 		return verifyCommand(args[1:], out, errOut)

@@ -1,0 +1,5 @@
+# Linux operational scripts must survive Windows/WSL checkouts unchanged.
+*.sh text eol=lf
+*.go text eol=lf
+go.mod text eol=lf
+go.sum text eol=lf

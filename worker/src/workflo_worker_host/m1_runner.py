@@ -128,20 +128,25 @@ class M1Worker:
         deadline = monotonic() + (expires_at - datetime.now(timezone.utc)).total_seconds()
         sequence = 0
         stop = Event()
+        cancelled = Event()
+
+        def authority_lost() -> bool:
+            return stop.is_set() or monotonic() >= deadline or datetime.now(timezone.utc) >= expires_at
 
         def should_stop() -> bool:
-            return stop.is_set() or monotonic() >= deadline or datetime.now(timezone.utc) >= expires_at
+            return cancelled.is_set() or authority_lost()
 
         async def heartbeat() -> None:
             nonlocal sequence, expires_at, deadline
-            if should_stop():
+            if authority_lost():
                 raise LeaseLost("Runner lease expired before renewal")
             sequence += 1
             payload = WorkerHeartbeat(fencing_token=lease.fencing_token, sequence=sequence)
             data = await self._client.post(f"/v2/attempts/{assignment.attempt_id}/heartbeat", canonical_bytes(payload.model_dump()))
-            if should_stop():
+            if authority_lost():
                 raise LeaseLost("Heartbeat response arrived after the local lease deadline")
-            if not data or data.get("fencing_token") != lease.fencing_token or data.get("cancel_requested") is not False:
+            if (not data or data.get("fencing_token") != lease.fencing_token
+                or type(data.get("cancel_requested")) is not bool):
                 raise LeaseLost("Runner no longer holds the execution lease")
             try:
                 renewed = RunnerLease.model_validate({key: data.get(key) for key in ("fencing_token", "lease_expires_at")})
@@ -149,11 +154,18 @@ class M1Worker:
                 deadline = monotonic() + (expires_at - datetime.now(timezone.utc)).total_seconds()
             except ValueError:
                 raise LeaseLost("Control plane returned an invalid lease deadline") from None
-            if should_stop():
+            if authority_lost():
                 raise LeaseLost("Control plane returned an expired lease")
+            if data["cancel_requested"]:
+                cancelled.set()  # Stop execution, retaining authority only for cleanup/reporting.
 
         await heartbeat()  # Confirm ownership at the control plane before provisioning.
-        execution = asyncio.create_task(asyncio.to_thread(self._execute, verified, should_stop))
+        async def execute():
+            if cancelled.is_set():
+                return WorkerCompletion(status="cancelled")
+            return await asyncio.to_thread(self._execute, verified, should_stop)
+
+        execution = asyncio.create_task(execute())
         try:
             while not execution.done():
                 remaining = min(deadline - monotonic(), (expires_at - datetime.now(timezone.utc)).total_seconds())
@@ -170,8 +182,10 @@ class M1Worker:
             except Exception:
                 pass
             raise
-        if should_stop():
+        if authority_lost():
             raise LeaseLost("Runner lease expired before completion")
+        if cancelled.is_set():
+            result = WorkerCompletion(status="cancelled", teardown=result.teardown)
 
         completion = WorkerCompletionRequest(
             fencing_token=lease.fencing_token, sequence=sequence + 1, result=result,
